@@ -1,4 +1,4 @@
-import { motion, type Variants } from 'framer-motion';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { fadeUp, viewportOnce } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
@@ -13,8 +13,10 @@ interface RevealProps {
 }
 
 /**
- * Scroll-triggered entrance wrapper. Respects reduced-motion automatically
- * because it defers to Framer Motion's `MotionConfig` set at the app root.
+ * Scroll-triggered entrance wrapper. With reduced motion on, content
+ * renders in its final state at once: `MotionConfig reducedMotion="user"`
+ * only drops transforms, so the opacity fade would otherwise still run and
+ * leave below-the-fold text faint until it scrolls into view.
  */
 export function Reveal({
   children,
@@ -24,11 +26,12 @@ export function Reveal({
   as = 'div',
 }: RevealProps) {
   const MotionTag = motion[as];
+  const reduceMotion = useReducedMotion();
   return (
     <MotionTag
       className={cn(className)}
       variants={variants}
-      initial="hidden"
+      initial={reduceMotion ? 'visible' : 'hidden'}
       whileInView="visible"
       viewport={viewportOnce}
       transition={{ delay }}
