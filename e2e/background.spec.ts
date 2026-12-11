@@ -61,14 +61,17 @@ test.describe('Background page', () => {
     await expect(page.locator('dialog[open]')).toHaveCount(0);
   });
 
-  test('Coursera certificates link to their verification pages', async ({
+  test('verifiable certificates link to their verification pages', async ({
     page,
   }) => {
     await page.goto('/about/background');
     const verifyLinks = page.getByRole('link', { name: 'Verify' });
-    await expect(verifyLinks).toHaveCount(2);
+    await expect(verifyLinks).toHaveCount(3);
     for (const link of await verifyLinks.all()) {
-      await expect(link).toHaveAttribute('href', /coursera\.org\/verify\//);
+      await expect(link).toHaveAttribute(
+        'href',
+        /coursera\.org\/verify\/|credly\.com\/badges\//,
+      );
     }
   });
 });

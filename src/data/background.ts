@@ -26,6 +26,8 @@ export const certificates: readonly Certificate[] = [
     issuer: 'Make Academy',
     date: '2026-12',
     image: '/certificates/make-ai-agent-builder.jpg',
+    verifyUrl:
+      'https://www.credly.com/badges/6aeb25de-0135-486d-b139-58a0c75abe58/public_url',
   },
   {
     title: 'Build RAG Applications: Get Started',
