@@ -40,6 +40,7 @@ export const projects: readonly Project[] = [
       'Payment secrets stay in the Worker, and every notification is signature-checked before anything is delivered.',
     ],
     liveUrl: 'https://growthbridge.my/',
+    cover: '/growthbridge-store-cover.png',
     accent: 'emerald',
   },
   {
