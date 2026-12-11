@@ -1,9 +1,16 @@
 import {
+  siAnthropic,
   siCloudflare,
+  siDeepseek,
+  siGmail,
+  siGoogleappsscript,
+  siGoogledrive,
+  siGooglesheets,
   siHuggingface,
-  siLangchain,
+  siMake,
   siNextdotjs,
   siNodedotjs,
+  siNotion,
   siNumpy,
   siOpenrouter,
   siPandas,
@@ -13,6 +20,7 @@ import {
   siReact,
   siSelenium,
   siTailwindcss,
+  siTelegram,
   siTypescript,
   siVite,
 } from 'simple-icons';
@@ -26,11 +34,18 @@ import {
  * Add an entry here when a skill in `data/skills.ts` introduces a new slug.
  */
 const BRANDS = {
+  anthropic: siAnthropic,
   cloudflare: siCloudflare,
+  deepseek: siDeepseek,
+  gmail: siGmail,
+  googleappsscript: siGoogleappsscript,
+  googledrive: siGoogledrive,
+  googlesheets: siGooglesheets,
   huggingface: siHuggingface,
-  langchain: siLangchain,
+  make: siMake,
   nextdotjs: siNextdotjs,
   nodedotjs: siNodedotjs,
+  notion: siNotion,
   numpy: siNumpy,
   openrouter: siOpenrouter,
   pandas: siPandas,
@@ -40,6 +55,7 @@ const BRANDS = {
   react: siReact,
   selenium: siSelenium,
   tailwindcss: siTailwindcss,
+  telegram: siTelegram,
   typescript: siTypescript,
   vite: siVite,
 } as const;

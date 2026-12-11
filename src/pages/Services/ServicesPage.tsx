@@ -9,27 +9,27 @@ import { ContactCta } from '@/components/sections/contact-cta';
 const PROCESS = [
   {
     step: '01',
-    title: 'Discover',
+    title: 'Map the process',
     description:
-      'We align on goals, constraints, and success metrics. I ask a lot of questions so nothing important is assumed.',
+      'We walk through how the work is done today, step by step, including what goes wrong and who needs to know when it does.',
   },
   {
     step: '02',
-    title: 'Design & architect',
+    title: 'Build with checks',
     description:
-      'I map the information architecture, component model, and data flow — then prototype the critical paths.',
+      'Each automation validates its input before it writes anything, and every failure path sends a clear alert instead of failing silently.',
   },
   {
     step: '03',
-    title: 'Build',
+    title: 'Test with real runs',
     description:
-      'Typed, tested, and reviewed. I ship in small increments so you can see progress and steer early.',
+      'Test bookings or payments go through the whole flow, including the failure cases, before anything goes live.',
   },
   {
     step: '04',
-    title: 'Launch & iterate',
+    title: 'Hand over',
     description:
-      'Performance budgets, accessibility checks, and analytics in place — then we refine based on real usage.',
+      'You run it from tools you already use, such as Notion, Google Sheets, or Telegram, with notes on how to fix the problems it reports.',
   },
 ] as const;
 
@@ -38,13 +38,13 @@ export default function ServicesPage() {
     <>
       <Seo
         title="Services"
-        description="Web application development, design engineering, marketing sites, and performance audits."
+        description="Business process automation, payments and delivery, AI assistants with RAG, and Arabic–English workflows."
         path="/services"
       />
       <PageHeader
         eyebrow="Services"
         title="How I can help."
-        description="Whether you need a full product built or an existing one made faster and more accessible, I offer focused, senior-level engineering."
+        description="I automate the work behind bookings, orders, and support, and build AI that is measured before it ships."
       />
 
       <Section>
@@ -61,7 +61,7 @@ export default function ServicesPage() {
         <div className="flex flex-col gap-4">
           <span className="text-sm font-medium text-primary">How I work</span>
           <h2 className="max-w-2xl text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-            A calm, transparent process.
+            From manual steps to a working automation.
           </h2>
         </div>
 

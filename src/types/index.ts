@@ -119,8 +119,12 @@ export interface Certificate {
   readonly date: string;
   /** Short qualifier shown under the issuer, e.g. "4-course specialization". */
   readonly detail?: string;
-  /** Path under /public to a rendered image of the certificate. */
-  readonly image: string;
+  /**
+   * Path under /public to a rendered image of the certificate. Optional so
+   * a certificate can be listed before its image is ready; the card then
+   * shows a plain panel instead of a clickable thumbnail.
+   */
+  readonly image?: string;
   readonly credentialId?: string;
   /** Public verification page, when the issuer provides one. */
   readonly verifyUrl?: string;

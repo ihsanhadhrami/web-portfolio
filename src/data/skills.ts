@@ -1,12 +1,10 @@
 import type { SkillGroup } from '@/types';
 
 /**
- * One group per side of the work, in the same order the bio names them:
- * AI applications, web development, Python automation, then language and
- * translation. Tools are only listed when a project or real work backs
- * them. The AI group's stack (LangChain, ChromaDB, watsonx.ai, Sentence
- * Transformers) is what Ihsan builds RAG with today, through IBM's
- * Coursera coursework.
+ * One group per side of the work, led by automation. Tools are only listed
+ * when a project or real work backs them: the automation group is the
+ * store and the travel-agency booking automation, and the AI group is what
+ * Musa'id and Rāṣid actually run on.
  *
  * `brand` values are simple-icons slugs. Skills with no brand mark (a
  * technique or a language pair rather than a product) omit it and
@@ -14,46 +12,53 @@ import type { SkillGroup } from '@/types';
  */
 export const skillGroups: readonly SkillGroup[] = [
   {
+    category: 'Business Automation',
+    icon: 'Workflow',
+    skills: [
+      { name: 'Make.com', brand: 'make' },
+      { name: 'Google Apps Script', brand: 'googleappsscript' },
+      { name: 'Google Sheets', brand: 'googlesheets' },
+      { name: 'Google Drive', brand: 'googledrive' },
+      { name: 'Gmail', brand: 'gmail' },
+      { name: 'Notion API', brand: 'notion' },
+      { name: 'Telegram Bot API', brand: 'telegram' },
+      { name: 'Webhooks' },
+      { name: 'Payment gateways' },
+    ],
+  },
+  {
     category: 'AI Applications',
     icon: 'Sparkles',
     skills: [
-      { name: 'RAG' },
-      { name: 'Agentic AI' },
-      { name: 'LangChain', brand: 'langchain' },
-      { name: 'ChromaDB' },
-      { name: 'IBM watsonx.ai' },
-      { name: 'Sentence Transformers' },
-      { name: 'Hugging Face', brand: 'huggingface' },
+      { name: 'Claude API', brand: 'anthropic' },
+      { name: 'DeepSeek', brand: 'deepseek' },
       { name: 'OpenRouter', brand: 'openrouter' },
+      { name: 'Hugging Face', brand: 'huggingface' },
+      { name: 'Sentence Transformers' },
+      { name: 'pgvector' },
+      { name: 'RAG' },
+      { name: 'Retrieval evaluation' },
       { name: 'Prompt engineering' },
     ],
   },
   {
-    category: 'Web Development',
+    category: 'Python & Web',
     icon: 'LayoutDashboard',
     skills: [
-      { name: 'React', brand: 'react' },
+      { name: 'Python', brand: 'python' },
       { name: 'TypeScript', brand: 'typescript' },
+      { name: 'React', brand: 'react' },
+      { name: 'Cloudflare Workers', brand: 'cloudflare' },
+      { name: 'PostgreSQL', brand: 'postgresql' },
+      { name: 'Node.js', brand: 'nodedotjs' },
       { name: 'Next.js', brand: 'nextdotjs' },
       { name: 'Tailwind CSS', brand: 'tailwindcss' },
       { name: 'Vite', brand: 'vite' },
-      { name: 'Node.js', brand: 'nodedotjs' },
-      { name: 'PostgreSQL', brand: 'postgresql' },
-      { name: 'Cloudflare Workers', brand: 'cloudflare' },
-      { name: 'REST APIs' },
-    ],
-  },
-  {
-    category: 'Python & Automation',
-    icon: 'Workflow',
-    skills: [
-      { name: 'Python', brand: 'python' },
       { name: 'Selenium', brand: 'selenium' },
       { name: 'pandas', brand: 'pandas' },
       { name: 'NumPy', brand: 'numpy' },
       { name: 'pytest', brand: 'pytest' },
-      { name: 'Scheduled jobs' },
-      { name: 'Email pipelines' },
+      { name: 'REST APIs' },
     ],
   },
   {

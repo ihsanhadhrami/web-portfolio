@@ -6,22 +6,16 @@ export const SITE = {
   name: 'Ihsan Hadhrami',
   /**
    * Kept concise on purpose: this string is the homepage title, and search
-   * results truncate at ~60 characters. The specifics (Arabic NLP, the
-   * bilingual RAG work) are carried by `shortBio` in the meta description
-   * and by `focus` in the hero, where there is room for them.
-   *
-   * Names the two sides of the work a visitor would not guess from the
-   * other: building AI, and translating Arabic. Web and automation are
-   * covered by "developer" here and spelled out in `focus`. "AI
-   * developer" rather than "AI engineer" because the work is building on
-   * language models, not training them.
+   * results truncate at ~60 characters. The proof points (the Arabic–English
+   * RAG benchmark, the translation tool, the support background) are carried
+   * by `shortBio` in the meta description and by `focus` in the hero.
    */
-  role: 'AI Developer & Arabic Translator',
+  role: 'AI Automation Engineer',
   shortBio:
-    'AI developer and Arabic translator. I build RAG and agentic AI apps, web apps, and Python automation, and translate Arabic into Malay and English.',
-  /** Hero sub-line. Every side of the work, held together by one thread. */
+    'AI automation engineer. I build and ship working business automations, plus an Arabic–English RAG benchmark and an LLM translation tool.',
+  /** Hero sub-line. What the work is, then what backs it. */
   focus:
-    'I build AI applications with RAG and agentic AI, ship web apps and Python automation, and translate Arabic into Malay and English. Most of my work sits where language meets software.',
+    'I build and ship working business automations: payments, delivery, invoicing, and bookings. Behind them: an Arabic–English RAG benchmark, an LLM translation tool, and 2+ years of bilingual Arabic–English technical support for MENA and EMEA.',
   url: import.meta.env.VITE_SITE_URL ?? 'https://ihsanhadhrami.com',
   location: 'Remote · Available worldwide',
   email: 'ihadhrami20@gmail.com',

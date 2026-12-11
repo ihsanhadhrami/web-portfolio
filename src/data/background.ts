@@ -15,7 +15,7 @@ export const education: readonly Education[] = [
     location: 'Jordan',
     start: '2019-09',
     end: '2023-06',
-    grade: '3.56',
+    grade: '3.43',
   },
 ];
 
