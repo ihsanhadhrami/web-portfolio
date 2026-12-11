@@ -22,6 +22,15 @@ export const education: readonly Education[] = [
 /** Newest first. */
 export const certificates: readonly Certificate[] = [
   {
+    title: 'AI Agent Builder',
+    issuer: 'Make Academy',
+    date: '2026-12',
+    // TODO: add the rendered certificate as
+    // public/certificates/make-academy-ai-agent-builder.jpg and set
+    // image: '/certificates/make-academy-ai-agent-builder.jpg'. Until then
+    // the card shows a plain panel instead of a clickable thumbnail.
+  },
+  {
     title: 'Build RAG Applications: Get Started',
     issuer: 'IBM, via Coursera',
     date: '2026-11',
