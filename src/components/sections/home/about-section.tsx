@@ -26,21 +26,25 @@ export function AboutSection({ number, label }: AboutSectionProps) {
       <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
         <Reveal className="flex flex-col gap-6">
           <h2 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl">
-            Where language meets software.
+            Automations that do the work.
           </h2>
           <div className="flex flex-col gap-4 text-base leading-relaxed text-muted-foreground">
             <p>
-              I build AI applications with retrieval-augmented generation and
-              agentic AI. Right now that means a bilingual customer support
-              assistant that answers in Arabic or English from a company&apos;s
-              own documents, and writing about how models read Arabic.
+              I build and ship business automations that run in production. My
+              own store takes payments, delivers digital products, issues
+              invoices, and handles refunds with no manual steps, on Cloudflare
+              Workers, Make.com, Notion, and Google Workspace. For a Malaysian
+              travel agency, I built a paid booking automation that checks
+              seats, records each sale, and reminds the team what is still
+              pending.
             </p>
             <p>
-              I also ship web apps and Python automation that turns hours of
-              manual work into minutes, and I translate Arabic into Malay and
-              English. Working across three languages is why Arabic is where my
-              AI work focuses: English-first tooling breaks on it, and that gap
-              is the interesting part.
+              The AI side of my work is Arabic and English: an Arabic–English
+              RAG benchmark that measures retrieval instead of claiming it, and
+              an LLM translation tool that checks every number and glossary term
+              in code before a human approves the draft. Before this, I spent 2+
+              years in bilingual Arabic–English technical support for customers
+              across MENA and EMEA.
             </p>
           </div>
           <Link

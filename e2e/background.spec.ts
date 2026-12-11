@@ -22,7 +22,7 @@ test.describe('Background page', () => {
     await page.getByRole('link', { name: 'Back to About' }).click();
     await expect(page).toHaveURL(/\/#about$/);
     await expect(
-      page.getByRole('heading', { name: 'Where language meets software.' }),
+      page.getByRole('heading', { name: 'Automations that do the work.' }),
     ).toBeInViewport();
   });
 
@@ -32,7 +32,7 @@ test.describe('Background page', () => {
     await page.goto('/about');
     await expect(page).toHaveURL(/\/#about$/);
     await expect(
-      page.getByRole('heading', { name: 'Where language meets software.' }),
+      page.getByRole('heading', { name: 'Automations that do the work.' }),
     ).toBeInViewport();
   });
 

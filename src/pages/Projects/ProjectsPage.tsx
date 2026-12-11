@@ -37,14 +37,14 @@ export default function ProjectsPage() {
     <>
       <Seo
         title="Projects"
-        description="Web applications, Python automation tools, and Arabic to Malay and English translation work."
+        description="Business automation case studies, Arabic–English AI tools, web apps, and Arabic to Malay and English translation."
         path="/projects"
         jsonLd={collectionJsonLd}
       />
       <PageHeader
         eyebrow="Portfolio"
         title="Projects & case studies."
-        description="Things I've built and translated: web apps, Python automation tools, and translation from Arabic into Malay and English."
+        description="Things I've built and shipped: business automations for my own store and for a client, Arabic–English AI tools, web apps, and translation."
       />
 
       <FilterableIndex

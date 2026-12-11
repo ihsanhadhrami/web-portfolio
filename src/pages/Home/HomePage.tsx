@@ -68,7 +68,7 @@ const websiteJsonLd = {
 const professionalServiceJsonLd = {
   '@type': 'ProfessionalService',
   '@id': SERVICE_ID,
-  name: `${SITE.name} — Web Development & Automation Engineering`,
+  name: `${SITE.name} — AI Automation Engineering`,
   description: SITE.shortBio,
   url: `${SITE.url}/services`,
   image: `${SITE.url}/og-image.png`,
