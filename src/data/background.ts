@@ -25,6 +25,8 @@ export const certificates: readonly Certificate[] = [
     title: 'AI Agent Builder',
     issuer: 'Make Academy',
     date: '2026-12',
+    verifyUrl:
+      'https://www.credly.com/badges/6aeb25de-0135-486d-b139-58a0c75abe58/public_url',
     // TODO: add the rendered certificate as
     // public/certificates/make-academy-ai-agent-builder.jpg and set
     // image: '/certificates/make-academy-ai-agent-builder.jpg'. Until then
