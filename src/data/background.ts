@@ -22,6 +22,12 @@ export const education: readonly Education[] = [
 /** Newest first. */
 export const certificates: readonly Certificate[] = [
   {
+    title: 'AI Agent Builder',
+    issuer: 'Make Academy',
+    date: '2026-12',
+    image: '/certificates/make-ai-agent-builder.jpg',
+  },
+  {
     title: 'Build RAG Applications: Get Started',
     issuer: 'IBM, via Coursera',
     date: '2026-11',

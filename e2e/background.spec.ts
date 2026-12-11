@@ -41,7 +41,7 @@ test.describe('Background page', () => {
   }) => {
     await page.goto('/about/background');
     const buttons = page.getByRole('button', { name: /^View certificate:/ });
-    await expect(buttons).toHaveCount(6);
+    await expect(buttons).toHaveCount(7);
 
     await buttons.first().click();
     const dialog = page.locator('dialog[open]');
