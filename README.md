@@ -25,21 +25,27 @@ Then open the printed local URL.
 
 ## Scripts
 
-| Script                 | Description                              |
-| ---------------------- | ---------------------------------------- |
-| `npm run dev`          | Start the dev server                     |
-| `npm run build`        | Type-check and build for production      |
-| `npm run preview`      | Preview the production build locally     |
-| `npm run lint`         | Lint the project with ESLint             |
-| `npm run format`       | Format the project with Prettier         |
-| `npm run typecheck`    | Type-check without emitting              |
+| Script                 | Description                                        |
+| ---------------------- | -------------------------------------------------- |
+| `npm run dev`          | Start the dev server (Worker runs under `workerd`) |
+| `npm run build`        | Type-check and build for production                |
+| `npm run preview`      | Preview the production build locally               |
+| `npm run deploy`       | Build and deploy to Cloudflare Workers             |
+| `npm run lint`         | Lint the project with ESLint                       |
+| `npm run format`       | Format the project with Prettier                   |
+| `npm run format:check` | Check formatting without writing                   |
+| `npm run typecheck`    | Type-check without emitting                        |
+| `npm run test:e2e`     | Run the Playwright end-to-end suite                |
+| `npm run og-image`     | Re-render `public/og-image.png`                    |
+
+The same checks run in CI on every push and pull request
+(`.github/workflows/ci.yml`).
 
 ## Project structure
 
 ```
 src/
 ├── app/              App root, router, entry point
-├── assets/           Static images, icons, logos
 ├── components/
 │   ├── ui/           Reusable primitives (Button, Card, Badge, …)
 │   ├── layout/       Navbar, Footer, ThemeProvider, RootLayout
@@ -47,12 +53,17 @@ src/
 │   ├── cards/        Domain cards (ProjectCard, ServiceCard, …)
 │   └── animations/   Motion wrappers (Reveal, Stagger)
 ├── constants/        Site-wide config (nav, socials, metadata)
-├── data/             Content: projects, services, skills, testimonials…
+├── content/          Article bodies and translation samples
+├── data/             Content: projects, articles, services, skills, background
 ├── hooks/            Reusable hooks (useTheme, useReducedMotion, …)
 ├── lib/              Utilities (cn, motion tokens, theme context)
 ├── pages/            Route-level pages
 ├── styles/           Global CSS and theme tokens
 └── types/            Shared domain types
+
+worker/               Cloudflare Worker: the /api/contact endpoint
+e2e/                  Playwright end-to-end tests
+public/               Static files served as-is (images, _headers, theme-init.js)
 ```
 
 ## Editing content

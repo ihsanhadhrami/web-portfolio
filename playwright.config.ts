@@ -23,8 +23,10 @@ export default defineConfig({
     // Disable entrance animations so axe reads settled (full-opacity)
     // elements instead of mid-transition ones — otherwise color-contrast
     // checks flake. The app honors prefers-reduced-motion, so this also
-    // mirrors a real accessibility setting.
-    reducedMotion: 'reduce',
+    // mirrors a real accessibility setting. It must sit under
+    // contextOptions: Playwright Test has no top-level `reducedMotion`
+    // option, and silently ignores one placed directly in `use`.
+    contextOptions: { reducedMotion: 'reduce' },
     // Dark is the site's primary theme; pin the OS preference to dark so
     // the default-theme assertions are deterministic. A dedicated test
     // covers the OS-light-preference path explicitly.

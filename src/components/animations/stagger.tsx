@@ -1,4 +1,4 @@
-import { motion, type Variants } from 'framer-motion';
+import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import { fadeUp, staggerContainer, viewportOnce } from '@/lib/motion';
 import { cn } from '@/lib/utils';
 
@@ -8,14 +8,18 @@ interface StaggerProps {
   as?: 'div' | 'ul' | 'section';
 }
 
-/** A container whose direct `StaggerItem` children reveal in sequence. */
+/**
+ * A container whose direct `StaggerItem` children reveal in sequence. With
+ * reduced motion on, every item starts in its final state (see `Reveal`).
+ */
 export function Stagger({ children, className, as = 'div' }: StaggerProps) {
   const MotionTag = motion[as];
+  const reduceMotion = useReducedMotion();
   return (
     <MotionTag
       className={cn(className)}
       variants={staggerContainer}
-      initial="hidden"
+      initial={reduceMotion ? 'visible' : 'hidden'}
       whileInView="visible"
       viewport={viewportOnce}
     >

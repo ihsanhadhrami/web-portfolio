@@ -10,4 +10,5 @@ export interface ThemeContextValue {
 
 export const ThemeContext = createContext<ThemeContextValue | null>(null);
 
+/** Also read by public/theme-init.js before React loads; keep them in step. */
 export const THEME_STORAGE_KEY = 'portfolio-theme';
