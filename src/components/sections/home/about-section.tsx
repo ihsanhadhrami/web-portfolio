@@ -1,83 +1,203 @@
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { projects } from '@/data/projects';
-import { publishedArticles } from '@/data/articles';
-import { Reveal } from '@/components/animations/reveal';
-import { SnapSection } from './snap-section';
+import { ABOUT_STATS as STATS } from '@/data/home';
+import { Container } from '@/components/ui/container';
+import { EASE_OUT } from '@/lib/motion';
+import { cn } from '@/lib/utils';
 
-/**
- * Counts are derived from the data rather than typed in, so they cannot
- * drift out of date the next time a project or article is added.
- */
-const STATS = [
-  { value: String(projects.length), label: 'Projects' },
-  { value: String(publishedArticles.length), label: 'Articles published' },
-  { value: '3', label: 'Languages · AR, MS, EN' },
-] as const;
+/** Where each stat sits on the ring, in degrees clockwise from 3 o'clock. */
+const ANGLES = [-55, 0, 55, 125, 180, 235];
 
-interface AboutSectionProps {
-  number: string;
-  label: string;
+const HEADING = 'Automations that do the work.';
+
+function MoreLink({ className }: { className?: string }) {
+  return (
+    <Link
+      to="/about/background"
+      className={cn(
+        'group inline-flex w-fit items-center gap-2 text-sm font-medium text-white underline-offset-4 hover:underline',
+        className,
+      )}
+    >
+      More about me: education & certifications
+      <ArrowRight
+        className="size-4 transition-transform group-hover:translate-x-0.5"
+        aria-hidden="true"
+      />
+    </Link>
+  );
 }
 
-export function AboutSection({ number, label }: AboutSectionProps) {
-  return (
-    <SnapSection id="about" number={number} label={label}>
-      <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
-        <Reveal className="flex flex-col gap-6">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl">
-            Automations that do the work.
-          </h2>
-          <div className="flex flex-col gap-4 text-base leading-relaxed text-muted-foreground">
-            <p>
-              I build and ship business automations that run in production. My
-              own store takes payments, delivers digital products, issues
-              invoices, and handles refunds with no manual steps, on Cloudflare
-              Workers, Make.com, Notion, and Google Workspace. For a Malaysian
-              travel agency, I built a paid booking automation that checks
-              seats, records each sale, and reminds the team what is still
-              pending.
-            </p>
-            <p>
-              The AI side of my work is Arabic and English: an Arabic–English
-              RAG benchmark that measures retrieval instead of claiming it, and
-              an LLM translation tool that checks every number and glossary term
-              in code before a human approves the draft. Before this, I spent 2+
-              years in bilingual Arabic–English technical support for customers
-              across MENA and EMEA.
-            </p>
-          </div>
-          <Link
-            to="/about/background"
-            className="group inline-flex w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
-          >
-            More about me: education & certifications
-            <ArrowRight
-              className="size-4 transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true"
-            />
-          </Link>
-        </Reveal>
+export function AboutSection() {
+  const reduce = useReducedMotion();
 
-        <Reveal
-          delay={0.1}
-          className="grid grid-cols-3 gap-px overflow-hidden rounded-2xl border border-border bg-border lg:grid-cols-1"
-        >
-          {STATS.map((stat) => (
-            <div
-              key={stat.label}
-              className="flex flex-col gap-1 bg-card p-4 sm:p-6"
-            >
-              <span className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-                {stat.value}
-              </span>
-              <span className="text-xs text-muted-foreground sm:text-sm">
-                {stat.label}
-              </span>
+  return (
+    <section id="about" className="dark relative bg-(--cm-ink) text-white">
+      {!reduce && <PinnedRing />}
+      <StaticStats className={reduce ? undefined : 'lg:hidden'} />
+    </section>
+  );
+}
+
+/**
+ * Desktop: the section pins for several screens while the ring draws, a
+ * marker travels to each stat in turn, and the statement beside it
+ * changes to match.
+ */
+function PinnedRing() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [active, setActive] = useState(0);
+  const { scrollYProgress } = useScroll({
+    target: trackRef,
+    offset: ['start start', 'end end'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    const next = Math.min(STATS.length - 1, Math.floor(v * STATS.length));
+    setActive((prev) => (prev === next ? prev : next));
+  });
+
+  const ring = useTransform(scrollYProgress, [0, 0.12], [0, 1]);
+  const turn = useTransform(scrollYProgress, [0, 1], [-8, 8]);
+  const stat = STATS[active] ?? STATS[0];
+  if (!stat) return null;
+
+  return (
+    <div ref={trackRef} className="hidden h-[460vh] lg:block">
+      <div className="sticky top-0 flex h-svh items-center overflow-hidden">
+        <Container className="grid grid-cols-[0.8fr_1.2fr] items-center gap-12">
+          <div className="flex flex-col gap-8">
+            <h2 className="font-mono text-xs tracking-[0.2em] text-white/60 uppercase">
+              {HEADING}
+            </h2>
+            <div className="min-h-56">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={stat.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -18 }}
+                  transition={{ duration: 0.45, ease: EASE_OUT }}
+                >
+                  <h3 className="font-display text-4xl leading-tight font-normal tracking-[-0.02em] xl:text-5xl">
+                    {stat.title}
+                  </h3>
+                  <p className="mt-4 max-w-md text-sm leading-relaxed text-white/75 sm:text-base">
+                    {stat.body}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
             </div>
-          ))}
-        </Reveal>
+            <p className="font-mono text-xs text-white/50">
+              {String(active + 1).padStart(2, '0')} /{' '}
+              {String(STATS.length).padStart(2, '0')}
+            </p>
+            <MoreLink />
+          </div>
+
+          <div className="relative mx-auto aspect-square w-[min(56vh,26rem)]">
+            <motion.svg
+              aria-hidden="true"
+              viewBox="0 0 100 100"
+              className="absolute inset-0 size-full -rotate-90"
+              style={{ rotate: turn }}
+            >
+              <circle
+                cx="50"
+                cy="50"
+                r="48"
+                fill="none"
+                stroke="white"
+                strokeOpacity="0.08"
+                strokeWidth="0.3"
+              />
+              <motion.circle
+                cx="50"
+                cy="50"
+                r="48"
+                fill="none"
+                stroke="white"
+                strokeOpacity="0.6"
+                strokeWidth="0.3"
+                style={{ pathLength: ring }}
+              />
+            </motion.svg>
+
+            {/* Marker that travels around the ring to the current stat. */}
+            <motion.div
+              aria-hidden="true"
+              className="absolute inset-0"
+              animate={{ rotate: ANGLES[active] }}
+              transition={{ type: 'spring', stiffness: 60, damping: 16 }}
+            >
+              <span className="absolute top-1/2 left-[98%] size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--cm-indigo) shadow-[0_0_24px_6px_var(--cm-glow)]" />
+            </motion.div>
+
+            <ul>
+              {STATS.map((item, i) => {
+                const rad = ((ANGLES[i] ?? 0) * Math.PI) / 180;
+                const left = 50 + 56 * Math.cos(rad);
+                const top = 50 + 56 * Math.sin(rad);
+                const onLeft = Math.cos(rad) < -0.1;
+                return (
+                  <li
+                    key={item.label}
+                    className={cn(
+                      'absolute w-36 -translate-y-1/2 transition-colors duration-500',
+                      onLeft ? '-translate-x-full text-right' : '',
+                      i === active ? 'text-white' : 'text-white/35',
+                    )}
+                    style={{ left: `${left}%`, top: `${top}%` }}
+                  >
+                    <span className="block font-display text-2xl tracking-tight">
+                      {item.value}
+                    </span>
+                    <span className="block text-xs leading-snug">
+                      {item.label}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </Container>
       </div>
-    </SnapSection>
+    </div>
+  );
+}
+
+function StaticStats({ className }: { className?: string }) {
+  return (
+    <Container className={cn('py-24 sm:py-32', className)}>
+      <h2 className="font-display text-4xl font-normal tracking-[-0.02em] text-balance sm:text-5xl">
+        {HEADING}
+      </h2>
+      <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+        {STATS.map((item) => (
+          <li
+            key={item.label}
+            className="flex flex-col gap-2 bg-(--cm-ink) p-6"
+          >
+            <span className="font-display text-3xl tracking-tight">
+              {item.value}
+            </span>
+            <span className="text-xs text-white/60">{item.label}</span>
+            <p className="mt-2 text-sm leading-relaxed text-white/80">
+              {item.body}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <MoreLink className="mt-10" />
+    </Container>
   );
 }

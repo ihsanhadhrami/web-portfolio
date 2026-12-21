@@ -1,15 +1,11 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { useLocation } from 'react-router-dom';
 import { Seo } from '@/components/seo';
-import {
-  HOME_SECTIONS,
-  type HomeSectionId,
-  SITE,
-  SOCIAL_LINKS,
-  sectionNumber,
-} from '@/constants/site';
+import { HOME_SECTIONS, SITE, SOCIAL_LINKS } from '@/constants/site';
 import { services } from '@/data/services';
 import { useActiveSection } from '@/hooks/use-active-section';
+import { useSmoothScroll } from '@/hooks/use-smooth-scroll';
 import { HomeNav } from '@/components/sections/home/home-nav';
 import { HeroSection } from '@/components/sections/home/hero-section';
 import { AboutSection } from '@/components/sections/home/about-section';
@@ -17,6 +13,11 @@ import { SkillsSection } from '@/components/sections/home/skills-section';
 import { WorkSection } from '@/components/sections/home/work-section';
 import { WritingSection } from '@/components/sections/home/writing-section';
 import { ContactSection } from '@/components/sections/home/contact-section';
+import { ServicesSection } from '@/components/sections/home/services-section';
+import { BandSection } from '@/components/sections/home/band-section';
+import { CertificatesSection } from '@/components/sections/home/certificates-section';
+import { HomeFooter } from '@/components/sections/home/home-footer';
+import { PageLoader } from '@/components/sections/home/page-loader';
 
 const PERSON_ID = `${SITE.url}/#person`;
 const WEBSITE_ID = `${SITE.url}/#website`;
@@ -25,10 +26,16 @@ const SERVICE_ID = `${SITE.url}/#service`;
 /** Module-level so the scroll-spy's dependency array stays stable. */
 const SECTION_IDS = HOME_SECTIONS.map((section) => section.id);
 
-/** Position label lookup, e.g. about -> "02". */
-const NUMBER_BY_ID = Object.fromEntries(
-  HOME_SECTIONS.map((section, i) => [section.id, sectionNumber(i)]),
-) as Record<HomeSectionId, string>;
+/** The intro loader plays once per browser session, not on every visit. */
+const LOADER_KEY = 'ih-intro-seen';
+
+function shouldShowLoader(): boolean {
+  try {
+    return sessionStorage.getItem(LOADER_KEY) === null;
+  } catch {
+    return false;
+  }
+}
 
 /** Real profile links only — excludes the mailto: entry, which isn't a profile URL. */
 const profileUrls = SOCIAL_LINKS.filter((link) =>
@@ -86,30 +93,44 @@ const professionalServiceJsonLd = {
 };
 
 /**
- * The homepage scrolls inside its own snap container rather than on the
- * document, so only this route gets the one-section-per-viewport pacing and
- * every other route keeps normal document scrolling.
+ * One long, smooth-scrolled page in alternating dark and light panels.
+ * Sections brighten and slide into place as they scroll by, and the About
+ * section pins while its ring of results plays through.
  */
 export default function HomePage() {
-  const containerRef = useRef<HTMLElement>(null);
-  const activeId = useActiveSection(SECTION_IDS, containerRef);
+  const reduce = useReducedMotion();
+  const lenisRef = useSmoothScroll();
+  const activeId = useActiveSection(SECTION_IDS);
+  const [loading, setLoading] = useState(() => !reduce && shouldShowLoader());
 
-  const goToSection = useCallback((id: string) => {
-    // No `behavior` argument on purpose: the container sets
-    // `scroll-behavior: smooth` in CSS and drops it under
-    // `prefers-reduced-motion`, so the preference is honored here for free.
-    containerRef.current?.querySelector(`#${id}`)?.scrollIntoView({
-      block: 'start',
-    });
+  const finishLoading = useCallback(() => {
+    setLoading(false);
+    try {
+      sessionStorage.setItem(LOADER_KEY, '1');
+    } catch {
+      // Private mode can refuse storage; the loader just plays again.
+    }
   }, []);
 
+  const goToSection = useCallback(
+    (id: string, immediate = false) => {
+      const target = document.getElementById(id);
+      if (!target) return;
+      const lenis = lenisRef.current;
+      if (lenis) lenis.scrollTo(target, { immediate, duration: 1.4 });
+      // Native smooth scrolling is on in CSS and off under reduced motion.
+      else target.scrollIntoView({ block: 'start' });
+    },
+    [lenisRef],
+  );
+
   // Other pages link into a section with a hash (the nav's "About" goes
-  // to /#about). The sections live in a scroll container rather than the
-  // document, so the browser's own anchor jump never reaches them.
+  // to /#about). Rendering happens after the browser's own anchor jump,
+  // so the jump is repeated once the section exists.
   const { hash } = useLocation();
   useEffect(() => {
     const id = hash.slice(1);
-    if ((SECTION_IDS as readonly string[]).includes(id)) goToSection(id);
+    if ((SECTION_IDS as readonly string[]).includes(id)) goToSection(id, true);
   }, [hash, goToSection]);
 
   return (
@@ -119,19 +140,22 @@ export default function HomePage() {
         jsonLd={[websiteJsonLd, personJsonLd, professionalServiceJsonLd]}
       />
 
+      <PageLoader visible={loading} onDone={finishLoading} />
       <HomeNav activeId={activeId} onNavigate={goToSection} />
 
-      {/* The scroll container is the main landmark itself: nesting it
-          inside another <main> would put the section nav's <header>
-          inside main, where it stops being a banner. */}
-      <main id="main" ref={containerRef} className="snap-container">
-        <HeroSection onNavigate={goToSection} />
-        <WorkSection number={NUMBER_BY_ID.work} label="Work" />
-        <AboutSection number={NUMBER_BY_ID.about} label="About" />
-        <SkillsSection number={NUMBER_BY_ID.skills} label="Skills" />
-        <WritingSection number={NUMBER_BY_ID.writing} label="Writing" />
-        <ContactSection number={NUMBER_BY_ID.contact} label="Contact" />
+      <main id="main">
+        <HeroSection ready={!loading} onNavigate={goToSection} />
+        <WorkSection />
+        <ServicesSection />
+        <SkillsSection />
+        <AboutSection />
+        <BandSection />
+        <WritingSection />
+        <ContactSection />
+        <CertificatesSection />
       </main>
+
+      <HomeFooter onNavigate={goToSection} />
     </>
   );
 }

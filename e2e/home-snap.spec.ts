@@ -1,48 +1,44 @@
 import { test, expect } from '@playwright/test';
 
 /**
- * The snap-scrolled homepage: section pacing, the section nav that
- * replaces the global navbar on this route, and the work tabs.
+ * The homepage: its sections, the section nav that replaces the global
+ * navbar on this route, its own footer, and the work tabs.
  */
 
-const SECTIONS = ['hero', 'work', 'about', 'skills', 'writing', 'contact'];
+const SECTIONS = [
+  'hero',
+  'work',
+  'services',
+  'skills',
+  'about',
+  'writing',
+  'contact',
+];
 
-test.describe('Snap-scrolled homepage', () => {
-  test('renders every section, each filling at least the viewport', async ({
-    page,
-  }) => {
+test.describe('Homepage', () => {
+  test('renders every section once', async ({ page }) => {
     await page.goto('/');
-
     for (const id of SECTIONS) {
       await expect(page.locator(`#${id}`)).toHaveCount(1);
     }
-
-    // Measure only once the display webfont has settled. Syne loads async,
-    // and swapping it in reflows every section between the count check
-    // above and the boundingBox reads below.
-    await page.evaluate(() => document.fonts.ready);
-
-    const viewportHeight = page.viewportSize()?.height ?? 0;
-    for (const id of SECTIONS) {
-      const box = await page.locator(`#${id}`).boundingBox();
-      expect(box, `#${id} should have a layout box`).not.toBeNull();
-      // `min-height: 100svh`, so a section is never shorter than the
-      // viewport. A small tolerance absorbs svh/px rounding.
-      expect(box!.height).toBeGreaterThanOrEqual(viewportHeight - 2);
-    }
   });
 
-  test('the global navbar and footer are absent here', async ({ page }) => {
+  test('uses its own nav and footer instead of the global ones', async ({
+    page,
+  }) => {
     await page.goto('/');
     await expect(page.getByRole('navigation', { name: 'Primary' })).toHaveCount(
       0,
     );
-    await expect(page.getByRole('contentinfo')).toHaveCount(0);
+    await expect(
+      page.getByRole('navigation', { name: 'Homepage sections' }),
+    ).toHaveCount(1);
+    await expect(page.getByRole('contentinfo')).toHaveCount(1);
   });
 
-  test('scroll cue moves the reader to the Work section', async ({ page }) => {
+  test('the hero call to action moves the reader to Work', async ({ page }) => {
     await page.goto('/');
-    await page.getByRole('button', { name: /to explore/i }).click();
+    await page.getByRole('button', { name: 'View my work' }).click();
     await expect(page.locator('#work')).toBeInViewport({ timeout: 10_000 });
   });
 
@@ -52,7 +48,7 @@ test.describe('Snap-scrolled homepage', () => {
     await page.goto('/');
     await page
       .locator('#writing')
-      .getByRole('link', { name: 'View all' })
+      .getByRole('link', { name: /All articles/ })
       .click();
     await expect(page).toHaveURL(/\/articles$/);
   });

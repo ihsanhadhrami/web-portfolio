@@ -44,22 +44,17 @@ export const NAV_LINKS = [
 ] as const;
 
 /**
- * The snap-scrolled homepage sections, in order. The nav, the section
- * counters, and the scroll-spy all read from this one list, so adding a
- * section here wires it into every one of them.
+ * The homepage sections the nav links to and the scroll-spy tracks, in
+ * page order. Contact is reached by the nav's call-to-action button.
  */
 export const HOME_SECTIONS = [
   { id: 'hero', label: 'Intro' },
   { id: 'work', label: 'Work' },
-  { id: 'about', label: 'About' },
+  { id: 'services', label: 'Services' },
   { id: 'skills', label: 'Skills' },
+  { id: 'about', label: 'About' },
   { id: 'writing', label: 'Writing' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
 export type HomeSectionId = (typeof HOME_SECTIONS)[number]['id'];
-
-/** Zero-padded position label, e.g. "02". */
-export function sectionNumber(index: number): string {
-  return String(index + 1).padStart(2, '0');
-}

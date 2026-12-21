@@ -19,7 +19,18 @@ const CONTACT_ENDPOINT = '/api/contact';
 const inputClass =
   'w-full rounded-xl border border-input bg-secondary/30 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/70 transition-colors focus-visible:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring';
 
-export function ContactForm() {
+/** Bare inputs with only a bottom rule, for dark gradient panels. */
+const underlineInputClass =
+  'w-full border-0 border-b border-white/45 bg-transparent px-0 py-2.5 text-sm text-white placeholder:text-white/50 transition-colors focus-visible:border-white focus-visible:outline-none';
+
+interface ContactFormProps {
+  /** `card` on /contact; `underline` on the homepage's gradient panel. */
+  variant?: 'card' | 'underline';
+}
+
+export function ContactForm({ variant = 'card' }: ContactFormProps) {
+  const underline = variant === 'underline';
+  const fieldClass = underline ? underlineInputClass : inputClass;
   const [values, setValues] = useState<FormValues>({
     name: '',
     email: '',
@@ -104,7 +115,11 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 sm:p-8"
+      className={
+        underline
+          ? 'relative flex flex-col gap-6'
+          : 'flex flex-col gap-5 rounded-2xl border border-border bg-card p-6 sm:p-8'
+      }
     >
       {/*
         Honeypot. Hidden from sighted users via positioning (not
@@ -137,7 +152,7 @@ export function ContactForm() {
           onChange={(e) => update('name', e.target.value)}
           aria-invalid={!!errors.name}
           aria-describedby={errors.name ? 'name-error' : undefined}
-          className={cn(inputClass, errors.name && 'border-destructive')}
+          className={cn(fieldClass, errors.name && 'border-destructive')}
           placeholder="Jane Doe"
         />
         {errors.name && (
@@ -160,7 +175,7 @@ export function ContactForm() {
           onChange={(e) => update('email', e.target.value)}
           aria-invalid={!!errors.email}
           aria-describedby={errors.email ? 'email-error' : undefined}
-          className={cn(inputClass, errors.email && 'border-destructive')}
+          className={cn(fieldClass, errors.email && 'border-destructive')}
           placeholder="jane@company.com"
         />
         {errors.email && (
@@ -183,7 +198,7 @@ export function ContactForm() {
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? 'message-error' : undefined}
           className={cn(
-            inputClass,
+            fieldClass,
             'resize-none',
             errors.message && 'border-destructive',
           )}
@@ -206,7 +221,11 @@ export function ContactForm() {
         type="submit"
         size="lg"
         disabled={status === 'submitting'}
-        className="w-full"
+        className={
+          underline
+            ? 'w-fit rounded-[3px] border border-white bg-transparent text-white hover:bg-white/10'
+            : 'w-full'
+        }
       >
         {status === 'submitting' ? (
           <>

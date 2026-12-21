@@ -27,7 +27,9 @@ test.describe('Theme toggle', () => {
   test('switches to light mode and persists across reload', async ({
     page,
   }) => {
-    await page.goto('/');
+    // The homepage keeps fixed light and dark panels, so the toggle
+    // lives on the inner pages.
+    await page.goto('/services');
     await page.getByRole('button', { name: /switch to light theme/i }).click();
     await expect(page.locator('html')).toHaveClass(/light/);
 
@@ -36,7 +38,9 @@ test.describe('Theme toggle', () => {
   });
 
   test('toggles back to dark mode', async ({ page }) => {
-    await page.goto('/');
+    // The homepage keeps fixed light and dark panels, so the toggle
+    // lives on the inner pages.
+    await page.goto('/services');
     await page.getByRole('button', { name: /switch to light theme/i }).click();
     await page.getByRole('button', { name: /switch to dark theme/i }).click();
     await expect(page.locator('html')).toHaveClass(/dark/);

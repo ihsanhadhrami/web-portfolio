@@ -1,98 +1,177 @@
-import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+  type Variants,
+} from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { SITE } from '@/constants/site';
-import { Button } from '@/components/ui/button';
-import { fadeUp, staggerContainer } from '@/lib/motion';
-import { SnapSection } from './snap-section';
+import {
+  HERO_CAPABILITIES as CAPABILITIES,
+  HERO_TOOLS as TOOLS,
+} from '@/data/home';
+import { BrandIcon } from '@/components/ui/brand-icon';
+import { Container } from '@/components/ui/container';
+import { EASE_OUT } from '@/lib/motion';
+import { CmButton } from './cm-button';
+
+const rise: Variants = {
+  hidden: { opacity: 0.15, y: 22 },
+  visible: (i: number) => ({
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.9, delay: i * 0.12, ease: EASE_OUT },
+  }),
+};
 
 interface HeroSectionProps {
+  /** False while the intro loader is up; the entrance waits for it. */
+  ready: boolean;
   onNavigate: (id: string) => void;
 }
 
-export function HeroSection({ onNavigate }: HeroSectionProps) {
+export function HeroSection({ ready, onNavigate }: HeroSectionProps) {
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const backdropY = useTransform(scrollY, [0, 900], [0, 220]);
+  const state = reduce || ready ? 'visible' : 'hidden';
+
   return (
-    <SnapSection id="hero" className="overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="bg-radial-glow pointer-events-none absolute inset-0 -z-10"
-      />
-      <div
-        aria-hidden="true"
-        className="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-2/3"
-      />
-
+    <section
+      id="hero"
+      className="dark relative isolate flex min-h-svh flex-col overflow-hidden text-white"
+    >
       <motion.div
-        variants={staggerContainer}
-        initial="hidden"
-        animate="visible"
-        className="flex max-w-4xl flex-col"
-      >
-        <motion.h1
-          variants={fadeUp}
-          className="text-display font-display font-bold text-balance"
-        >
-          {SITE.name}
-        </motion.h1>
+        aria-hidden="true"
+        className="cm-aurora -z-10"
+        style={reduce ? undefined : { y: backdropY }}
+      />
+      {/* Keeps the copy side legible over the brightest part of the field. */}
+      <div aria-hidden="true" className="cm-scrim -z-10" />
 
-        <motion.p
-          variants={fadeUp}
-          className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground sm:text-lg"
-        >
-          {SITE.role}. {SITE.focus}
-        </motion.p>
+      <Container className="flex flex-1 flex-col justify-center pt-28 pb-12">
+        <div className="relative grid items-center gap-10 lg:grid-cols-[1.25fr_1fr]">
+          <div className="flex max-w-2xl flex-col">
+            <motion.p
+              variants={rise}
+              custom={0}
+              initial={reduce ? false : 'hidden'}
+              animate={state}
+              className="inline-flex w-fit items-center rounded-full border border-white/25 bg-white/10 p-0.5 text-xs backdrop-blur"
+            >
+              <span className="rounded-full bg-(--cm-indigo) px-2.5 py-1 font-medium">
+                Available
+              </span>
+              <span className="px-2.5 py-1">{SITE.role}</span>
+            </motion.p>
 
-        <motion.div
-          variants={fadeUp}
-          className="mt-10 flex flex-col gap-3 sm:flex-row"
-        >
-          <Button
-            size="lg"
-            className="w-full sm:w-auto"
-            onClick={() => onNavigate('work')}
+            <motion.h1
+              variants={rise}
+              custom={1}
+              initial={reduce ? false : 'hidden'}
+              animate={state}
+              className="mt-5 font-display text-[clamp(2.5rem,1.4rem+4.2vw,4.75rem)] leading-[1.04] font-normal tracking-[-0.025em] text-balance"
+            >
+              Business automations that run on their own
+            </motion.h1>
+
+            <motion.p
+              variants={rise}
+              custom={2}
+              initial={reduce ? false : 'hidden'}
+              animate={state}
+              className="mt-6 max-w-xl text-sm leading-relaxed text-pretty text-white/85 sm:text-base"
+            >
+              {SITE.focus}
+            </motion.p>
+
+            <motion.div
+              variants={rise}
+              custom={3}
+              initial={reduce ? false : 'hidden'}
+              animate={state}
+              className="mt-8 flex flex-wrap gap-3"
+            >
+              <CmButton onClick={() => onNavigate('work')}>
+                View my work
+              </CmButton>
+              <CmButton asChild variant="outline">
+                <Link to="/contact">Let&apos;s talk</Link>
+              </CmButton>
+            </motion.div>
+          </div>
+
+          <CapabilityPanel ready={reduce || ready} />
+        </div>
+      </Container>
+
+      <ToolStrip />
+    </section>
+  );
+}
+
+function CapabilityPanel({ ready }: { ready: boolean | null }) {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    if (!ready) return;
+    const timer = window.setInterval(
+      () => setIndex((i) => (i + 1) % CAPABILITIES.length),
+      2600,
+    );
+    return () => window.clearInterval(timer);
+  }, [ready]);
+
+  return (
+    <div aria-hidden="true" className="hidden justify-self-end lg:block">
+      <div className="relative flex h-16 w-72 items-center justify-center overflow-hidden border border-white/25 bg-white/[0.06] backdrop-blur-md">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.span
+            key={CAPABILITIES[index]}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -14 }}
+            transition={{ duration: 0.45, ease: EASE_OUT }}
+            className="text-lg font-light tracking-tight"
           >
-            View work
-            <ArrowDown className="size-4" />
-          </Button>
-          <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="w-full sm:w-auto"
-          >
-            <Link to="/articles">
-              Read articles
-              <ArrowUpRight className="size-4" />
-            </Link>
-          </Button>
-        </motion.div>
-      </motion.div>
+            {CAPABILITIES[index]}
+          </motion.span>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
 
-      {/*
-        Kept despite being a pattern usually worth cutting: with mandatory
-        snapping there is no content peeking above the fold, so the usual
-        "there is more below" affordance is gone. On a phone this is the
-        only cue that the page continues. Motion is handled by the global
-        MotionConfig, so it goes static under reduced-motion.
-      */}
-      <motion.button
-        type="button"
-        onClick={() => onNavigate('work')}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.1, duration: 0.6 }}
-        className="absolute inset-x-0 bottom-8 mx-auto flex w-fit items-center gap-2 rounded-full px-3 py-2 font-mono text-xs uppercase tracking-widest text-muted-foreground transition-colors hover:text-foreground"
-      >
-        <motion.span
-          animate={{ y: [0, 5, 0] }}
-          transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
-          className="flex"
+function ToolStrip() {
+  const row = (hidden: boolean) => (
+    <ul
+      aria-hidden={hidden || undefined}
+      className="flex shrink-0 items-center gap-14 pr-14"
+    >
+      {TOOLS.map((tool) => (
+        <li
+          key={tool.slug}
+          className="flex items-center gap-2.5 text-base font-medium whitespace-nowrap text-white/80"
         >
-          <ArrowDown className="size-4" />
-        </motion.span>
-        <span className="hidden sm:inline">Scroll to explore</span>
-        <span className="sm:hidden">Swipe to explore</span>
-      </motion.button>
-    </SnapSection>
+          <BrandIcon slug={tool.slug} className="size-5" />
+          {tool.name}
+        </li>
+      ))}
+    </ul>
+  );
+
+  return (
+    <div className="relative border-t border-white/10 py-7">
+      <p className="sr-only">Tools my shipped work runs on:</p>
+      <div className="flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+        <div className="cm-marquee flex w-max">
+          {row(false)}
+          {row(true)}
+        </div>
+      </div>
+    </div>
   );
 }

@@ -8,13 +8,9 @@ import { RouteFallback } from './route-fallback';
 /**
  * App shell: skip link, navbar, routed page content, and footer.
  *
- * The homepage owns its own chrome. It scrolls inside a snap container
- * that has to BE the main landmark (not sit inside one), and it ships a
- * section nav in place of the global navbar, so this layout hands it the
- * bare outlet and lets it render its own <header> and <main>. Wrapping it
- * here instead would nest that header inside <main>, where it stops being
- * a banner landmark. Its closing Contact panel already carries the contact
- * links and copyright the footer would otherwise repeat.
+ * The homepage owns its own chrome: a section nav in place of the global
+ * navbar and its own closing footer, so this layout hands it the bare
+ * outlet and lets it render its own <header>, <main>, and <footer>.
  */
 export function RootLayout() {
   const isHome = useLocation().pathname === '/';

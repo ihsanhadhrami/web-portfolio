@@ -96,6 +96,8 @@ export interface Service {
   /** Lucide icon name, resolved at render time. */
   readonly icon: string;
   readonly title: string;
+  /** One word for the pill that heads the service on the homepage. */
+  readonly tag: string;
   readonly description: string;
   readonly deliverables: readonly string[];
 }

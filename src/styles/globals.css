@@ -9,7 +9,8 @@
 /*  near-black canvas, whisper-thin borders, a single violet→blue      */
 /*  accent, and restrained type scale.                                 */
 /* ------------------------------------------------------------------ */
-:root {
+:root,
+.light {
   --radius: 0.75rem;
 
   /* Light theme (secondary) */
@@ -84,10 +85,11 @@
   --radius-xl: calc(var(--radius) + 4px);
   --radius-2xl: calc(var(--radius) + 8px);
 
-  /* Syne carries the display voice, Manrope the reading voice. */
+  /* Inter Tight carries the display voice, Manrope the reading voice. */
   --font-sans:
     'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Syne', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    'Inter Tight', 'Manrope', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
 
   /* Fluid display type used by hero / section headings */
@@ -119,7 +121,7 @@
     text-rendering: optimizeLegibility;
   }
 
-  /* Syne carries every page-level heading so the display voice is
+  /* Inter Tight carries every page-level heading so the display voice is
      consistent across the snap homepage and the normally-scrolling
      routes. Smaller headings opt in with the `font-display` utility. */
   h1,
@@ -239,54 +241,196 @@
 }
 
 /* ------------------------------------------------------------------ */
-/*  Snap-scroll homepage                                               */
+/*  Homepage                                                           */
 /*                                                                     */
-/*  The homepage scrolls inside its own container rather than on the   */
-/*  document, so the rest of the site keeps normal document scrolling  */
-/*  and only `/` gets the one-section-per-viewport pacing.             */
+/*  A long, normally scrolling page that alternates dark and light      */
+/*  panels whatever the site theme is, so each panel carries `.dark`    */
+/*  or `.light` to scope the tokens above. The backdrops are layered    */
+/*  CSS gradients, animated with transforms only.                       */
 /* ------------------------------------------------------------------ */
+:root {
+  --cm-ink: #17152a;
+  --cm-navy: #120c45;
+  --cm-indigo: #4b37e8;
+  --cm-indigo-hover: #5b48f2;
+  --cm-lavender: #cdc5fb;
+  --cm-paper: #f3f3f6;
+  --cm-paper-ink: #16142b;
+  --cm-paper-muted: #575470;
+  --cm-deep: #0d0838;
+  --cm-indigo-deep: #2d1bb8;
+  --cm-tile-from: #1b1260;
+  --cm-tile-to: #25167e;
+  --cm-nav: rgb(18 12 58 / 0.85);
+  --cm-menu: rgb(15 11 46 / 0.97);
+  --cm-loader: #121212;
+  --cm-glow: rgb(110 93 255 / 0.7);
+  --cm-card-shadow: rgb(75 55 232 / 0.7);
+  --cm-paper-shadow: rgb(22 20 43 / 0.25);
+}
+
+/* Lenis drives the homepage scroll; native smooth scrolling would fight it. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 @layer utilities {
-  .snap-container {
-    height: 100svh;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    scroll-snap-type: y mandatory;
-    scroll-behavior: smooth;
-  }
-
-  .snap-section {
-    /* `min-height` rather than `height`: if a section's content ever
-       outgrows the viewport it scrolls instead of being clipped. */
-    min-height: 100svh;
-    scroll-snap-align: start;
-    /* Stops a fast flick from skipping past a whole section, which is the
-       main way snap-scrolled sites lose people. */
-    scroll-snap-stop: always;
-  }
-
-  /*
-    Landscape phones and short desktop windows cannot fit a full section.
-    Mandatory snapping there strands the user mid-section with content
-    they cannot reach, so free scrolling is the correct fallback.
-  */
-  @media (max-height: 620px) {
-    .snap-container {
-      scroll-snap-type: none;
-    }
-
-    .snap-section {
-      min-height: 0;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .snap-container {
-      scroll-behavior: auto;
-    }
-  }
-
   .font-display {
     font-family: var(--font-display);
+  }
+
+  /* Hero: a deep indigo field with a blurred fan of light. */
+  .cm-aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: radial-gradient(
+      120% 95% at 78% 35%,
+      #6e5dff 0%,
+      #3d25da 34%,
+      #1b0f70 68%,
+      #0d0838 100%
+    );
+  }
+  .cm-aurora::before {
+    content: '';
+    position: absolute;
+    inset: -25%;
+    background: repeating-conic-gradient(
+      from 190deg at 70% 48%,
+      rgb(255 255 255 / 0) 0deg,
+      rgb(205 195 255 / 0.32) 5deg,
+      rgb(255 255 255 / 0) 12deg
+    );
+    filter: blur(26px);
+    mask-image: radial-gradient(
+      closest-side at 70% 48%,
+      transparent 22%,
+      #000 46%,
+      transparent 96%
+    );
+    animation: cm-spin 60s linear infinite;
+    transform-origin: 70% 48%;
+  }
+  .cm-aurora::after {
+    content: '';
+    position: absolute;
+    width: 44vmax;
+    height: 44vmax;
+    left: 52%;
+    top: 4%;
+    border-radius: 9999px;
+    background: radial-gradient(
+      circle,
+      rgb(214 206 255 / 0.5),
+      rgb(130 110 255 / 0.16) 55%,
+      transparent 70%
+    );
+    filter: blur(34px);
+    animation: cm-float 16s ease-in-out infinite alternate;
+  }
+
+  /* Services and the band: diagonal silk folds. */
+  .cm-wave {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(
+      165deg,
+      #2a16c4 0%,
+      #4632ee 38%,
+      #7262ff 58%,
+      #3520d6 100%
+    );
+  }
+  .cm-wave::before {
+    content: '';
+    position: absolute;
+    inset: -30% -10%;
+    background: repeating-linear-gradient(
+      112deg,
+      transparent 0 70px,
+      rgb(255 255 255 / 0.13) 110px,
+      transparent 170px
+    );
+    filter: blur(22px);
+    animation: cm-drift 22s ease-in-out infinite alternate;
+  }
+
+  /* Contact and footer: soft vertical beams. */
+  .cm-beams {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1f12a8 0%, #3b27e0 55%, #5a46f5 100%);
+  }
+  .cm-beams::before {
+    content: '';
+    position: absolute;
+    inset: -10% -20%;
+    background: repeating-linear-gradient(
+      98deg,
+      transparent 0 120px,
+      rgb(225 218 255 / 0.2) 150px,
+      transparent 200px
+    );
+    filter: blur(18px);
+    animation: cm-drift 26s ease-in-out infinite alternate;
+  }
+
+  /* Darkens the copy side of a gradient panel so the text stays legible. */
+  .cm-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--cm-deep) 85%, transparent) 0%,
+      color-mix(in srgb, var(--cm-deep) 40%, transparent) 50%,
+      transparent 100%
+    );
+  }
+
+  /* Certificate cards. */
+  .cm-card {
+    background:
+      radial-gradient(
+        120% 70% at 85% 100%,
+        rgb(220 212 255 / 0.55),
+        transparent 60%
+      ),
+      linear-gradient(160deg, #3a24e2 0%, #5040f0 45%, #6a5cf8 100%);
+  }
+
+  .cm-marquee {
+    animation: cm-marquee 38s linear infinite;
+  }
+
+  @keyframes cm-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes cm-float {
+    to {
+      transform: translate3d(-6%, 8%, 0) scale(1.08);
+    }
+  }
+  @keyframes cm-drift {
+    to {
+      transform: translate3d(6%, -3%, 0);
+    }
+  }
+  @keyframes cm-marquee {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
   }
 }
 

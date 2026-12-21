@@ -1,33 +1,49 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { HOME_SECTIONS, SITE, sectionNumber } from '@/constants/site';
+import { HOME_SECTIONS, SITE } from '@/constants/site';
 import { useScrollLock } from '@/hooks/use-scroll-lock';
-import { Button } from '@/components/ui/button';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { cn } from '@/lib/utils';
+import { CmButton } from './cm-button';
 
 /**
- * The hero is reachable by the initials mark in the corner, so listing it
- * again would spend nav width on a duplicate destination.
+ * The wordmark already returns to the top, and Contact has its own
+ * call-to-action button, so neither is repeated in the link row.
  */
-const NAV_SECTIONS = HOME_SECTIONS.map((section, index) => ({
-  ...section,
-  number: sectionNumber(index),
-})).filter((section) => section.id !== 'hero');
+const LINK_SECTIONS = HOME_SECTIONS.filter(
+  (s) => s.id !== 'hero' && s.id !== 'contact',
+);
+const MENU_SECTIONS = HOME_SECTIONS.filter((s) => s.id !== 'hero');
 
 interface HomeNavProps {
   activeId: string;
   onNavigate: (id: string) => void;
 }
 
+/**
+ * A slim translucent bar over the hero. It slides away while the reader
+ * scrolls down and returns as soon as they scroll back up. The page mixes
+ * light and dark panels, so the bar keeps its own dark backing throughout.
+ */
 export function HomeNav({ activeId, onNavigate }: HomeNavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   useScrollLock(menuOpen);
 
-  // Escape closes the menu; a full-screen overlay with no keyboard exit is
-  // a trap for anyone not using a pointer.
+  const { scrollY } = useScroll();
+  useMotionValueEvent(scrollY, 'change', (y) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    setScrolled(y > 40);
+    setHidden(y > 160 && y > previous);
+  });
+
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
@@ -43,22 +59,33 @@ export function HomeNav({ activeId, onNavigate }: HomeNavProps) {
   };
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
+    <motion.header
+      className="dark fixed inset-x-0 top-0 z-50 text-white"
+      animate={{ y: hidden && !menuOpen ? '-100%' : '0%' }}
+      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+      // A keyboard user tabbing into the hidden bar should see it.
+      onFocusCapture={() => setHidden(false)}
+    >
       <nav
         aria-label="Homepage sections"
-        className="pointer-events-auto mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8"
+        className={cn(
+          'border-b transition-colors duration-300',
+          scrolled || menuOpen
+            ? 'border-white/10 bg-(--cm-nav) backdrop-blur-xl'
+            : 'border-white/10 bg-white/[0.04] backdrop-blur-sm',
+        )}
       >
-        <a
-          href="/"
-          aria-label={`${SITE.name} — reload home page`}
-          className="rounded-md font-display text-lg font-bold tracking-tight"
-        >
-          {SITE.initials}
-        </a>
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
+          <a
+            href="/"
+            aria-label={`${SITE.name} — reload home page`}
+            className="font-display text-xl font-medium tracking-[-0.03em]"
+          >
+            {SITE.name}
+          </a>
 
-        <div className="flex items-center gap-1.5">
           <ul className="hidden items-center gap-1 md:flex">
-            {NAV_SECTIONS.map((section) => {
+            {LINK_SECTIONS.map((section) => {
               const active = activeId === section.id;
               return (
                 <li key={section.id}>
@@ -67,10 +94,8 @@ export function HomeNav({ activeId, onNavigate }: HomeNavProps) {
                     onClick={() => go(section.id)}
                     aria-current={active ? 'true' : undefined}
                     className={cn(
-                      'rounded-full px-3 py-2 text-sm font-medium transition-colors',
-                      active
-                        ? 'text-foreground'
-                        : 'text-muted-foreground hover:text-foreground',
+                      'rounded px-3 py-2 text-sm transition-colors',
+                      active ? 'text-white' : 'text-white/70 hover:text-white',
                     )}
                   >
                     {section.label}
@@ -78,29 +103,29 @@ export function HomeNav({ activeId, onNavigate }: HomeNavProps) {
                 </li>
               );
             })}
-            <li>
-              <Link
-                to="/articles"
-                className="ml-2 inline-flex items-center gap-1 rounded-full border border-border px-3 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:border-foreground/20 hover:text-foreground"
-              >
-                Articles
-                <ArrowUpRight className="size-3.5" />
-              </Link>
-            </li>
           </ul>
 
-          <ThemeToggle />
-
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={menuOpen}
-            onClick={() => setMenuOpen((v) => !v)}
-          >
-            {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-          </Button>
+          <div className="flex items-center gap-2">
+            <CmButton
+              className="hidden md:inline-flex"
+              onClick={() => go('contact')}
+            >
+              Let&apos;s talk
+            </CmButton>
+            <button
+              type="button"
+              className="inline-flex size-10 items-center justify-center rounded md:hidden"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? (
+                <X className="size-5" />
+              ) : (
+                <Menu className="size-5" />
+              )}
+            </button>
+          </div>
         </div>
       </nav>
 
@@ -111,50 +136,41 @@ export function HomeNav({ activeId, onNavigate }: HomeNavProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto fixed inset-0 top-16 z-40 bg-background/95 backdrop-blur-xl md:hidden"
+            className="fixed inset-0 top-16 z-40 bg-(--cm-menu) backdrop-blur-xl md:hidden"
           >
             <ul className="flex flex-col px-5 py-4">
-              {NAV_SECTIONS.map((section, i) => (
+              {MENU_SECTIONS.map((section, i) => (
                 <motion.li
                   key={section.id}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.04 * i }}
-                  className="border-b border-border last:border-0"
+                  className="border-b border-white/10 last:border-0"
                 >
                   <button
                     type="button"
                     onClick={() => go(section.id)}
-                    className="flex w-full items-baseline gap-4 py-4 text-left"
+                    className={cn(
+                      'w-full py-4 text-left font-display text-3xl tracking-tight',
+                      activeId === section.id ? 'text-white' : 'text-white/60',
+                    )}
                   >
-                    <span className="font-mono text-xs text-primary">
-                      {section.number}
-                    </span>
-                    <span
-                      className={cn(
-                        'font-display text-2xl font-bold tracking-tight',
-                        activeId === section.id
-                          ? 'text-foreground'
-                          : 'text-muted-foreground',
-                      )}
-                    >
-                      {section.label}
-                    </span>
+                    {section.label}
                   </button>
                 </motion.li>
               ))}
             </ul>
             <div className="px-5 pt-2">
-              <Button asChild size="lg" variant="outline" className="w-full">
+              <CmButton asChild variant="outline" className="w-full py-3">
                 <Link to="/articles">
                   Articles
-                  <ArrowUpRight className="size-4" />
+                  <ArrowUpRight />
                 </Link>
-              </Button>
+              </CmButton>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }
