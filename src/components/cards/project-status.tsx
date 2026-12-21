@@ -2,7 +2,7 @@ import { Badge } from '@/components/ui/badge';
 
 /**
  * The "still being built" label, shared by the project card, the homepage
- * carousel, and the project page so it reads the same everywhere.
+ * work tabs, and the project page so it reads the same everywhere.
  * Renders nothing for shipped projects.
  */
 export function ProjectStatus({ status }: { status?: string }) {

@@ -2,10 +2,10 @@ import { test, expect } from '@playwright/test';
 
 /**
  * The snap-scrolled homepage: section pacing, the section nav that
- * replaces the global navbar on this route, and the work carousel.
+ * replaces the global navbar on this route, and the work tabs.
  */
 
-const SECTIONS = ['hero', 'about', 'skills', 'work', 'writing', 'contact'];
+const SECTIONS = ['hero', 'work', 'about', 'skills', 'writing', 'contact'];
 
 test.describe('Snap-scrolled homepage', () => {
   test('renders every section, each filling at least the viewport', async ({
@@ -40,10 +40,10 @@ test.describe('Snap-scrolled homepage', () => {
     await expect(page.getByRole('contentinfo')).toHaveCount(0);
   });
 
-  test('scroll cue moves the reader to the About section', async ({ page }) => {
+  test('scroll cue moves the reader to the Work section', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: /to explore/i }).click();
-    await expect(page.locator('#about')).toBeInViewport({ timeout: 10_000 });
+    await expect(page.locator('#work')).toBeInViewport({ timeout: 10_000 });
   });
 
   test('the writing preview links through to the full index', async ({
@@ -75,24 +75,26 @@ test.describe('Homepage section nav (desktop)', () => {
     ).toHaveAttribute('aria-current', 'true');
   });
 
-  test('the carousel arrows advance through the projects', async ({ page }) => {
+  test('the work tabs switch the project panel', async ({ page }) => {
     await page.goto('/');
     const nav = page.getByRole('navigation', { name: 'Homepage sections' });
     await nav.getByRole('button', { name: 'Work', exact: true }).click();
 
     const work = page.locator('#work');
-    const previous = work.getByRole('button', { name: 'Previous project' });
-    const next = work.getByRole('button', { name: 'Next project' });
+    const tabs = work.getByRole('tab');
+    const panel = work.getByRole('tabpanel');
 
-    // Nothing precedes the first slide.
-    await expect(previous).toBeDisabled();
+    await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+    await expect(panel).toContainText('GrowthBridge Store');
 
-    await next.click();
-    await expect(work.getByText(/^02/)).toBeVisible({ timeout: 10_000 });
-    await expect(previous).toBeEnabled();
+    await tabs.nth(1).click();
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await expect(panel).toContainText('Travel Agency Booking Automation');
 
-    await previous.click();
-    await expect(work.getByText(/^01/)).toBeVisible({ timeout: 10_000 });
+    // Arrow keys move selection and focus together (roving tabindex).
+    await tabs.nth(1).press('ArrowDown');
+    await expect(tabs.nth(2)).toBeFocused();
+    await expect(tabs.nth(2)).toHaveAttribute('aria-selected', 'true');
   });
 });
 

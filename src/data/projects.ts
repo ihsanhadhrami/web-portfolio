@@ -42,6 +42,13 @@ export const projects: readonly Project[] = [
     liveUrl: 'https://growthbridge.my/',
     cover: '/growthbridge-store-cover.png',
     accent: 'emerald',
+    outcome: {
+      problem:
+        'Every sale means sharing files, sending a Telegram invite, and issuing an invoice, and every refund means undoing all of it.',
+      result:
+        'The first live order was delivered about a minute after checkout. Refunds remove access with nobody touching them.',
+      flow: ['Checkout', 'Verify payment', 'Deliver files', 'Invoice', 'Email'],
+    },
   },
   {
     slug: 'travel-booking-automation',
@@ -67,6 +74,13 @@ export const projects: readonly Project[] = [
       'A daily 9 AM reminder lists the bookings whose follow-up tasks are still open.',
       'Every failure sends a specific alert that says what was written, what was not, and how to fix it, so a half-processed booking never goes unnoticed.',
     ],
+    outcome: {
+      problem:
+        'A booking form that writes straight to the sheets can oversell a trip and lose track of follow-ups.',
+      result:
+        'Overbookings and duplicate submissions are blocked before any sheet changes, and a 9 AM reminder lists open follow-ups.',
+      flow: ['Booking form', 'Check seats', 'Record sale', 'Telegram alert'],
+    },
     accent: 'cyan',
   },
   {
@@ -100,6 +114,13 @@ export const projects: readonly Project[] = [
     repoUrl: 'https://github.com/ihsanhadhrami/Rasid-AI-assisted-translator',
     cover: '/rasid-cover.jpg',
     accent: 'rose',
+    outcome: {
+      problem:
+        'An LLM translation can read well and still drop a number or a glossary term.',
+      result:
+        'Code checks every number and glossary term, a separate reviewer pass flags errors, and nothing saves without human approval.',
+      flow: ['Draft', 'Reviewer pass', 'Code checks', 'Human approval'],
+    },
   },
   {
     slug: 'musaid',
@@ -136,6 +157,13 @@ export const projects: readonly Project[] = [
     repoUrl: 'https://github.com/ihsanhadhrami/musaid-crosslingual-rag',
     cover: '/musaid-cover.png',
     accent: 'emerald',
+    outcome: {
+      problem:
+        'Customers ask in Gulf, Levantine, or Egyptian Arabic, or in Arabizi, but the knowledge base is written only in English.',
+      result:
+        'Early development numbers: 0.873 recall@10 with query translation, against 0.243 for a BM25 baseline.',
+      flow: ['Question', 'Translate', 'Hybrid retrieval', 'Answer'],
+    },
   },
   {
     slug: 'focus-system',
@@ -216,6 +244,12 @@ export const projects: readonly Project[] = [
     cover: '/job-listings-scraper-cover.jpg',
     demoVideo: '/jobs-en.mp4',
     accent: 'blue',
+    outcome: {
+      problem: 'A manual job search across boards takes 2–3 hours.',
+      result:
+        'One run finishes in minutes and exports a timestamped Excel file.',
+      flow: ['Job boards', 'Scrape', 'Clean', 'Excel'],
+    },
   },
   {
     slug: 'ai-business-reports',

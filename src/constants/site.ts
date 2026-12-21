@@ -50,9 +50,9 @@ export const NAV_LINKS = [
  */
 export const HOME_SECTIONS = [
   { id: 'hero', label: 'Intro' },
+  { id: 'work', label: 'Work' },
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
-  { id: 'work', label: 'Work' },
   { id: 'writing', label: 'Writing' },
   { id: 'contact', label: 'Contact' },
 ] as const;

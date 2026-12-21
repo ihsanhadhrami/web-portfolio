@@ -77,7 +77,7 @@ export function HeroSection({ onNavigate }: HeroSectionProps) {
       */}
       <motion.button
         type="button"
-        onClick={() => onNavigate('about')}
+        onClick={() => onNavigate('work')}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.1, duration: 0.6 }}

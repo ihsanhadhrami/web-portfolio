@@ -43,6 +43,19 @@ export interface ProjectLink {
   readonly href: string;
 }
 
+/**
+ * The before/after summary the homepage Work tabs show. Every claim here
+ * must already be backed by the project's description or highlights.
+ */
+export interface ProjectOutcome {
+  /** The job or risk the project exists to handle. */
+  readonly problem: string;
+  /** What it does about it, with the hardest fact available. */
+  readonly result: string;
+  /** The pipeline in 3–5 short steps, e.g. ['Form', 'Check seats', …]. */
+  readonly flow: readonly string[];
+}
+
 export interface Project {
   /** URL-safe unique identifier used for routing (`/projects/:slug`). */
   readonly slug: string;
@@ -72,6 +85,8 @@ export interface Project {
   readonly demoVideo?: string;
   /** Short accent used to tint the placeholder cover, e.g. 'violet'. */
   readonly accent?: string;
+  /** Set to feature the project in the homepage Work tabs, in array order. */
+  readonly outcome?: ProjectOutcome;
   /** Rendered side by side on the detail page for Translation projects. */
   readonly translation?: TranslationSample;
 }

@@ -126,9 +126,9 @@ export default function HomePage() {
           inside main, where it stops being a banner. */}
       <main id="main" ref={containerRef} className="snap-container">
         <HeroSection onNavigate={goToSection} />
+        <WorkSection number={NUMBER_BY_ID.work} label="Work" />
         <AboutSection number={NUMBER_BY_ID.about} label="About" />
         <SkillsSection number={NUMBER_BY_ID.skills} label="Skills" />
-        <WorkSection number={NUMBER_BY_ID.work} label="Work" />
         <WritingSection number={NUMBER_BY_ID.writing} label="Writing" />
         <ContactSection number={NUMBER_BY_ID.contact} label="Contact" />
       </main>
