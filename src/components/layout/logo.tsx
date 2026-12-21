@@ -22,7 +22,7 @@ export function Logo({ className }: LogoProps) {
       )}
     >
       <img
-        src="/favicon-512.png"
+        src="/logo-mark.png"
         alt=""
         aria-hidden="true"
         className="size-8 shrink-0 rounded-lg object-contain transition-transform duration-200 group-hover:scale-105"

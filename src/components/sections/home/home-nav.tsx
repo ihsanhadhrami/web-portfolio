@@ -79,8 +79,14 @@ export function HomeNav({ activeId, onNavigate }: HomeNavProps) {
           <a
             href="/"
             aria-label={`${SITE.name} — reload home page`}
-            className="font-display text-xl font-medium tracking-[-0.03em]"
+            className="flex items-center gap-2.5 font-display text-xl font-medium tracking-[-0.03em]"
           >
+            <img
+              src="/logo-mark.png"
+              alt=""
+              aria-hidden="true"
+              className="size-8 shrink-0 rounded-lg"
+            />
             {SITE.name}
           </a>
 
