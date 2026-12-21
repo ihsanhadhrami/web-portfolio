@@ -93,7 +93,7 @@ const professionalServiceJsonLd = {
 };
 
 /**
- * One long, smooth-scrolled page in alternating dark and light panels.
+ * One long, smooth-scrolled page in the site theme.
  * Sections brighten and slide into place as they scroll by, and the About
  * section pins while its ring of results plays through.
  */

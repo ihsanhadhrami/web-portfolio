@@ -18,15 +18,16 @@ interface HomeFooterProps {
 /** The homepage's closing panel: wordmark, link columns, and copyright. */
 export function HomeFooter({ onNavigate }: HomeFooterProps) {
   const sections = HOME_SECTIONS.filter((s) => s.id !== 'hero');
-  const linkClass = 'text-sm text-white/80 transition-colors hover:text-white';
+  const linkClass =
+    'text-sm text-foreground/80 transition-colors hover:text-foreground';
 
   return (
-    <footer className="dark relative isolate overflow-hidden pt-20 pb-8 text-white">
-      <div aria-hidden="true" className="cm-beams -z-10" />
+    <footer className="relative isolate overflow-hidden pt-20 pb-8 text-foreground">
+      <div aria-hidden="true" className="home-beams -z-10" />
       <Container>
         <ScrollFade from={0.3} y={20}>
-          <p className="inline-flex items-center rounded-full border border-white/25 bg-white/10 p-0.5 text-xs">
-            <span className="rounded-full bg-(--cm-indigo) px-2.5 py-1 font-medium">
+          <p className="inline-flex items-center rounded-full border border-foreground/25 bg-foreground/10 p-0.5 text-xs">
+            <span className="rounded-full bg-primary px-2.5 py-1 font-medium text-primary-foreground">
               Open
             </span>
             <span className="px-2.5 py-1">{SITE.availability}</span>
@@ -85,7 +86,7 @@ export function HomeFooter({ onNavigate }: HomeFooterProps) {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col gap-2 border-t border-white/20 pt-6 text-xs text-white/75 sm:flex-row sm:justify-between">
+        <div className="mt-16 flex flex-col gap-2 border-t border-foreground/20 pt-6 text-xs text-foreground/75 sm:flex-row sm:justify-between">
           <p>
             &copy; {new Date().getFullYear()} {SITE.name}
           </p>

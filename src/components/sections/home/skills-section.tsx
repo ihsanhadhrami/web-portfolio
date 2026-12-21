@@ -12,7 +12,7 @@ import type { SkillGroup } from '@/types';
 import { BrandIcon } from '@/components/ui/brand-icon';
 import { Container } from '@/components/ui/container';
 import { ScrollFade } from '@/components/animations/scroll-fade';
-import { CmButton } from './cm-button';
+import { HomeButton } from './home-button';
 import { DrawnPath } from './drawn-path';
 
 /** Vertical offsets (lg+) that stagger the cards into a loose diagram. */
@@ -33,21 +33,21 @@ export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="light relative overflow-hidden bg-(--cm-paper) py-24 text-(--cm-paper-ink) sm:py-32"
+      className="relative overflow-hidden bg-card py-24 text-foreground sm:py-32"
     >
       <Container>
         <ScrollFade className="mx-auto flex max-w-2xl flex-col items-center gap-5 text-center">
           <h2 className="font-display text-4xl font-normal tracking-[-0.02em] text-balance sm:text-5xl">
             Built on tools that ship
           </h2>
-          <p className="text-sm leading-relaxed text-pretty text-(--cm-paper-muted) sm:text-base">
+          <p className="text-sm leading-relaxed text-pretty text-muted-foreground sm:text-base">
             The stack behind the projects above: automation platforms for the
             business work, Python for data and AI, and the language work that
             makes Arabic a first-class input.
           </p>
-          <CmButton asChild variant="ink" className="py-1.5 text-xs">
+          <HomeButton asChild variant="ink" className="py-1.5 text-xs">
             <Link to="/projects">See it in the projects</Link>
-          </CmButton>
+          </HomeButton>
         </ScrollFade>
 
         <div ref={diagramRef} className="relative mt-16 lg:mt-24">
@@ -105,12 +105,12 @@ function SkillCard({
   return (
     <motion.article
       style={reduce ? undefined : { opacity, scale }}
-      className={`flex min-h-60 flex-col gap-4 bg-(--cm-lavender) p-6 ${className ?? ''}`}
+      className={`flex min-h-60 flex-col gap-4 border border-primary/20 bg-primary/10 p-6 ${className ?? ''}`}
     >
       <h3 className="font-display text-2xl leading-tight font-normal tracking-tight">
         {group.category}
       </h3>
-      <ul className="flex flex-col gap-1.5 text-sm text-(--cm-paper-ink)/85">
+      <ul className="flex flex-col gap-1.5 text-sm text-foreground/85">
         {group.skills.map((skill) => (
           <li key={skill.name} className="flex items-center gap-2">
             {skill.brand ? (

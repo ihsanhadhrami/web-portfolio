@@ -30,7 +30,7 @@ export function CertificatesSection() {
   return (
     <section
       aria-labelledby="certificates-heading"
-      className="light relative overflow-hidden bg-(--cm-paper) py-24 text-(--cm-paper-ink) sm:py-32"
+      className="relative overflow-hidden bg-card py-24 text-foreground sm:py-32"
     >
       <Container>
         <ScrollFade className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -60,7 +60,7 @@ export function CertificatesSection() {
           role="region"
           aria-label="Recent certificates"
           tabIndex={0}
-          className="-mx-5 mt-14 flex gap-3 overflow-x-auto px-5 pb-4 sm:mx-0 sm:px-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--cm-indigo) lg:overflow-visible"
+          className="-mx-5 mt-14 flex gap-3 overflow-x-auto px-5 pb-4 sm:mx-0 sm:px-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:overflow-visible"
         >
           {recent.map((cert, i) => (
             <CertCard
@@ -93,16 +93,16 @@ function CertCard({ cert, index, count, progress }: CertCardProps) {
   return (
     <motion.article
       style={reduce ? undefined : { x, rotate }}
-      className="cm-card flex aspect-[3/4] w-52 shrink-0 flex-col justify-between rounded-xl p-4 text-white shadow-[0_18px_40px_-18px_var(--cm-card-shadow)] sm:w-56"
+      className="home-card flex border border-border aspect-[3/4] w-52 shrink-0 flex-col justify-between rounded-xl p-4 text-foreground shadow-[0_18px_40px_-18px_var(--home-card-shadow)] sm:w-56"
     >
       <div className="flex items-center justify-between text-xs">
         <span>{cert.date.slice(0, 4)}</span>
-        <span className="rounded-full border border-white/80 px-2 py-0.5">
+        <span className="rounded-full border border-foreground/80 px-2 py-0.5">
           Certified
         </span>
       </div>
       <div>
-        <p className="font-display text-sm text-white/85">{cert.issuer}</p>
+        <p className="font-display text-sm text-foreground/85">{cert.issuer}</p>
         <h3 className="mt-1 font-display text-xl leading-snug font-normal tracking-tight">
           {cert.title}
         </h3>

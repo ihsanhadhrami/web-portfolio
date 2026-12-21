@@ -32,13 +32,13 @@ export function PageLoader({ visible, onDone }: PageLoaderProps) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.6, ease: EASE_OUT }}
-          className="fixed inset-0 z-[70] flex items-center justify-center bg-(--cm-loader)"
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-background"
         >
-          <div className="flex items-center gap-4 text-white">
+          <div className="flex items-center gap-4 text-foreground">
             <span className="font-display text-3xl font-medium tracking-tight sm:text-4xl">
               {SITE.name}
             </span>
-            <span className="hidden font-display text-2xl tracking-[0.3em] text-white/70 sm:inline">
+            <span className="hidden font-display text-2xl tracking-[0.3em] text-foreground/70 sm:inline">
               .........
             </span>
             <span className="flex h-9 items-stretch gap-[2px] sm:h-10">
@@ -53,7 +53,7 @@ export function PageLoader({ visible, onDone }: PageLoaderProps) {
                   }}
                   className="w-1.5 origin-bottom"
                   style={{
-                    background: `linear-gradient(180deg, hsl(${252 - i * 2} 95% ${78 - i * 4}%), hsl(${248 - i * 2} 85% ${58 - i * 4}%))`,
+                    background: `linear-gradient(180deg, oklch(${0.84 - i * 0.015} 0.13 ${285 - i * 3.5}), oklch(${0.62 - i * 0.015} 0.17 ${285 - i * 3.5}))`,
                   }}
                 />
               ))}

@@ -33,14 +33,14 @@ export function WritingSection() {
   return (
     <section
       id="writing"
-      className="dark relative overflow-hidden bg-(--cm-navy) py-24 text-white sm:py-32"
+      className="relative overflow-hidden bg-background py-24 text-foreground sm:py-32"
     >
       <Container>
         <ScrollFade className="grid items-end gap-6 lg:grid-cols-2">
           <h2 className="font-display text-4xl font-normal tracking-[-0.02em] text-balance sm:text-5xl">
             Writing on automation and Arabic AI
           </h2>
-          <p className="max-w-md text-sm leading-relaxed text-pretty text-white/75 lg:justify-self-end lg:text-right">
+          <p className="max-w-md text-sm leading-relaxed text-pretty text-foreground/75 lg:justify-self-end lg:text-right">
             How the systems behind this work actually function, explained for
             people who use them rather than build them.
           </p>
@@ -68,10 +68,10 @@ export function WritingSection() {
         >
           <Link
             to="/articles"
-            className="group relative isolate flex h-full min-h-72 flex-col justify-between overflow-hidden p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="group relative isolate flex h-full min-h-72 flex-col justify-between overflow-hidden p-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
           >
-            <span aria-hidden="true" className="cm-wave -z-10" />
-            <span className="max-w-xs text-sm leading-relaxed text-white/90">
+            <span aria-hidden="true" className="home-wave -z-10" />
+            <span className="max-w-xs text-sm leading-relaxed text-foreground/90">
               Every article, on automation engineering and on how machines learn
               to read Arabic.
             </span>
@@ -116,11 +116,11 @@ function SlideCard({ index, count, progress, children }: SlideCardProps) {
 function ArticleTile({ article }: { article: Article }) {
   const body = (
     <>
-      <span className="max-w-sm text-sm leading-relaxed text-white/80">
+      <span className="max-w-sm text-sm leading-relaxed text-foreground/80">
         {article.excerpt}
       </span>
       <span className="flex flex-col gap-2">
-        <span className="font-mono text-[11px] tracking-wider text-white/60 uppercase">
+        <span className="font-mono text-[11px] tracking-wider text-foreground/60 uppercase">
           {article.track} · {formatArticleDate(article.date)}
         </span>
         <span className="font-display text-2xl leading-tight font-normal tracking-tight sm:text-3xl">
@@ -130,7 +130,7 @@ function ArticleTile({ article }: { article: Article }) {
     </>
   );
   const tile =
-    'flex h-full min-h-72 flex-col justify-between gap-8 border border-white/10 bg-gradient-to-b from-(--cm-tile-from) to-(--cm-tile-to) p-6';
+    'flex h-full min-h-72 flex-col justify-between gap-8 border border-foreground/10 bg-gradient-to-b from-card to-secondary p-6';
 
   if (article.draft) {
     return <div className={cn(tile, 'opacity-70')}>{body}</div>;
@@ -140,7 +140,7 @@ function ArticleTile({ article }: { article: Article }) {
       to={`/articles/${article.slug}`}
       className={cn(
         tile,
-        'transition-colors hover:border-white/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white',
+        'transition-colors hover:border-foreground/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground',
       )}
     >
       {body}

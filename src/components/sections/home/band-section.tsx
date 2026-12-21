@@ -7,9 +7,9 @@ export function BandSection() {
   return (
     <section
       aria-label="In one line"
-      className="dark relative isolate overflow-hidden py-14 text-white"
+      className="relative isolate overflow-hidden py-14 text-foreground"
     >
-      <div aria-hidden="true" className="cm-wave -z-10" />
+      <div aria-hidden="true" className="home-wave -z-10" />
       <Container>
         <ScrollFade
           from={0.25}
@@ -23,16 +23,16 @@ export function BandSection() {
           </p>
           <p className="flex items-center gap-4">
             <span className="font-display text-2xl font-light">Delivery</span>
-            <span className="text-xs leading-tight text-white/80">
+            <span className="text-xs leading-tight text-foreground/80">
               Checkout
               <br />
               to inbox
             </span>
-            <span className="border border-white/60 px-2 py-1 font-mono text-sm">
+            <span className="border border-foreground/60 px-2 py-1 font-mono text-sm">
               {DELIVERY_TIME}
             </span>
           </p>
-          <p className="text-sm leading-relaxed text-pretty text-white/85 lg:text-right">
+          <p className="text-sm leading-relaxed text-pretty text-foreground/85 lg:text-right">
             Payments, bookings, and follow-ups run on their own, so people spend
             their time on customers instead of on spreadsheets.
           </p>

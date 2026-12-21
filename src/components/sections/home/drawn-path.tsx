@@ -21,7 +21,7 @@ export function DrawnPath({
   d,
   progress,
   dashed = false,
-  stroke = 'var(--cm-indigo)',
+  stroke = 'var(--color-primary)',
   strokeOpacity = 0.55,
   strokeWidth = 1.5,
 }: DrawnPathProps) {

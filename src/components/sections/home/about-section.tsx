@@ -24,7 +24,7 @@ function MoreLink({ className }: { className?: string }) {
     <Link
       to="/about/background"
       className={cn(
-        'group inline-flex w-fit items-center gap-2 text-sm font-medium text-white underline-offset-4 hover:underline',
+        'group inline-flex w-fit items-center gap-2 text-sm font-medium text-foreground underline-offset-4 hover:underline',
         className,
       )}
     >
@@ -41,7 +41,7 @@ export function AboutSection() {
   const reduce = useReducedMotion();
 
   return (
-    <section id="about" className="dark relative bg-(--cm-ink) text-white">
+    <section id="about" className="relative bg-background text-foreground">
       {!reduce && <PinnedRing />}
       <StaticStats className={reduce ? undefined : 'lg:hidden'} />
     </section>
@@ -76,7 +76,7 @@ function PinnedRing() {
       <div className="sticky top-0 flex h-svh items-center overflow-hidden">
         <Container className="grid grid-cols-[0.8fr_1.2fr] items-center gap-12">
           <div className="flex flex-col gap-8">
-            <h2 className="font-mono text-xs tracking-[0.2em] text-white/60 uppercase">
+            <h2 className="font-mono text-xs tracking-[0.2em] text-foreground/60 uppercase">
               {HEADING}
             </h2>
             <div className="min-h-56">
@@ -91,13 +91,13 @@ function PinnedRing() {
                   <h3 className="font-display text-4xl leading-tight font-normal tracking-[-0.02em] xl:text-5xl">
                     {stat.title}
                   </h3>
-                  <p className="mt-4 max-w-md text-sm leading-relaxed text-white/75 sm:text-base">
+                  <p className="mt-4 max-w-md text-sm leading-relaxed text-foreground/75 sm:text-base">
                     {stat.body}
                   </p>
                 </motion.div>
               </AnimatePresence>
             </div>
-            <p className="font-mono text-xs text-white/50">
+            <p className="font-mono text-xs text-foreground/50">
               {String(active + 1).padStart(2, '0')} /{' '}
               {String(STATS.length).padStart(2, '0')}
             </p>
@@ -116,7 +116,7 @@ function PinnedRing() {
                 cy="50"
                 r="48"
                 fill="none"
-                stroke="white"
+                stroke="currentColor"
                 strokeOpacity="0.08"
                 strokeWidth="0.3"
               />
@@ -125,7 +125,7 @@ function PinnedRing() {
                 cy="50"
                 r="48"
                 fill="none"
-                stroke="white"
+                stroke="currentColor"
                 strokeOpacity="0.6"
                 strokeWidth="0.3"
                 style={{ pathLength: ring }}
@@ -139,7 +139,7 @@ function PinnedRing() {
               animate={{ rotate: ANGLES[active] }}
               transition={{ type: 'spring', stiffness: 60, damping: 16 }}
             >
-              <span className="absolute top-1/2 left-[98%] size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--cm-indigo) shadow-[0_0_24px_6px_var(--cm-glow)]" />
+              <span className="absolute top-1/2 left-[98%] size-3 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary shadow-[0_0_24px_6px_var(--home-glow)]" />
             </motion.div>
 
             <ul>
@@ -154,7 +154,7 @@ function PinnedRing() {
                     className={cn(
                       'absolute w-36 -translate-y-1/2 transition-colors duration-500',
                       onLeft ? '-translate-x-full text-right' : '',
-                      i === active ? 'text-white' : 'text-white/35',
+                      i === active ? 'text-foreground' : 'text-foreground/35',
                     )}
                     style={{ left: `${left}%`, top: `${top}%` }}
                   >
@@ -181,17 +181,17 @@ function StaticStats({ className }: { className?: string }) {
       <h2 className="font-display text-4xl font-normal tracking-[-0.02em] text-balance sm:text-5xl">
         {HEADING}
       </h2>
-      <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-12 grid grid-cols-1 gap-px overflow-hidden border border-foreground/10 bg-foreground/10 sm:grid-cols-2 lg:grid-cols-3">
         {STATS.map((item) => (
           <li
             key={item.label}
-            className="flex flex-col gap-2 bg-(--cm-ink) p-6"
+            className="flex flex-col gap-2 bg-background p-6"
           >
             <span className="font-display text-3xl tracking-tight">
               {item.value}
             </span>
-            <span className="text-xs text-white/60">{item.label}</span>
-            <p className="mt-2 text-sm leading-relaxed text-white/80">
+            <span className="text-xs text-foreground/60">{item.label}</span>
+            <p className="mt-2 text-sm leading-relaxed text-foreground/80">
               {item.body}
             </p>
           </li>

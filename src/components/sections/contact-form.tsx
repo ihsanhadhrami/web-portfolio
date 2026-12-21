@@ -21,7 +21,7 @@ const inputClass =
 
 /** Bare inputs with only a bottom rule, for dark gradient panels. */
 const underlineInputClass =
-  'w-full border-0 border-b border-white/45 bg-transparent px-0 py-2.5 text-sm text-white placeholder:text-white/50 transition-colors focus-visible:border-white focus-visible:outline-none';
+  'w-full border-0 border-b border-foreground/30 bg-transparent px-0 py-2.5 text-sm text-foreground placeholder:text-muted-foreground transition-colors focus-visible:border-primary focus-visible:outline-none';
 
 interface ContactFormProps {
   /** `card` on /contact; `underline` on the homepage's gradient panel. */
@@ -223,7 +223,7 @@ export function ContactForm({ variant = 'card' }: ContactFormProps) {
         disabled={status === 'submitting'}
         className={
           underline
-            ? 'w-fit rounded-[3px] border border-white bg-transparent text-white hover:bg-white/10'
+            ? 'w-fit rounded-[3px] border border-foreground/60 bg-transparent text-foreground hover:bg-foreground/5'
             : 'w-full'
         }
       >

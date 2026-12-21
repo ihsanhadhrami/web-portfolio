@@ -13,7 +13,7 @@ import { Container } from '@/components/ui/container';
 import { ScrollFade } from '@/components/animations/scroll-fade';
 import { EASE_OUT } from '@/lib/motion';
 import { cn } from '@/lib/utils';
-import { CmButton } from './cm-button';
+import { HomeButton } from './home-button';
 import { DrawnPath } from './drawn-path';
 
 type FeaturedProject = Project & { readonly outcome: ProjectOutcome };
@@ -73,16 +73,16 @@ export function WorkSection() {
     <section
       id="work"
       ref={sectionRef}
-      className="light relative overflow-hidden bg-(--cm-paper) py-24 text-(--cm-paper-ink) sm:py-32"
+      className="relative overflow-hidden bg-card py-24 text-foreground sm:py-32"
     >
       <Container className="relative">
         <ScrollFade className="flex flex-col items-start gap-5">
           <h2 className="font-display text-4xl font-normal tracking-[-0.02em] text-balance sm:text-5xl">
             Systems that run on their own
           </h2>
-          <CmButton asChild variant="ink" className="py-1.5 text-xs">
+          <HomeButton asChild variant="ink" className="py-1.5 text-xs">
             <Link to="/projects">See all projects</Link>
-          </CmButton>
+          </HomeButton>
         </ScrollFade>
 
         {/* Dashed connectors that draw in with scroll, as in a wiring diagram. */}
@@ -104,7 +104,7 @@ export function WorkSection() {
             role="tablist"
             aria-label="Selected projects"
             onKeyDown={onKeyDown}
-            className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:flex-col lg:items-end lg:gap-1 lg:self-start lg:overflow-visible lg:border-r lg:border-(--cm-paper-ink)/15 lg:px-0 lg:py-4 lg:pr-6"
+            className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 lg:mx-0 lg:flex-col lg:items-end lg:gap-1 lg:self-start lg:overflow-visible lg:border-r lg:border-foreground/15 lg:px-0 lg:py-4 lg:pr-6"
           >
             {featured.map((item, i) => {
               const selected = i === index;
@@ -122,11 +122,11 @@ export function WorkSection() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => setIndex(i)}
                   className={cn(
-                    'relative shrink-0 rounded-full border px-4 py-2 text-sm transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--cm-indigo)',
+                    'relative shrink-0 rounded-full border px-4 py-2 text-sm transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary',
                     'lg:rounded-none lg:border-0 lg:px-0 lg:py-2 lg:text-right',
                     selected
-                      ? 'border-(--cm-paper-ink) bg-(--cm-paper-ink) text-white lg:bg-transparent lg:text-[1.75rem] lg:leading-tight lg:text-(--cm-paper-ink)'
-                      : 'border-(--cm-paper-ink)/20 text-(--cm-paper-muted) hover:text-(--cm-paper-ink) lg:text-lg',
+                      ? 'border-foreground bg-foreground text-background lg:bg-transparent lg:text-[1.75rem] lg:leading-tight lg:text-foreground'
+                      : 'border-foreground/20 text-muted-foreground hover:text-foreground lg:text-lg',
                   )}
                 >
                   {selected && (
@@ -134,7 +134,7 @@ export function WorkSection() {
                       layoutId={`${baseId}-indicator`}
                       aria-hidden="true"
                       transition={{ duration: 0.35, ease: EASE_OUT }}
-                      className="absolute inset-y-1 -right-[1.6rem] hidden w-0.5 bg-(--cm-paper-ink) lg:block"
+                      className="absolute inset-y-1 -right-[1.6rem] hidden w-0.5 bg-foreground lg:block"
                     />
                   )}
                   <span className="whitespace-nowrap">{item.title}</span>
@@ -148,7 +148,7 @@ export function WorkSection() {
             role="tabpanel"
             aria-labelledby={tabId(index)}
             tabIndex={0}
-            className="min-h-[24rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-(--cm-indigo)"
+            className="min-h-[24rem] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -160,20 +160,20 @@ export function WorkSection() {
                 className="flex max-w-2xl flex-col gap-5"
               >
                 <div>
-                  <p className="font-mono text-xs tracking-wider text-(--cm-paper-muted) uppercase">
+                  <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase">
                     {project.category} · {project.role}
                     {project.status && ` · ${project.status}`}
                   </p>
                   <h3 className="mt-2 font-display text-3xl font-normal tracking-tight">
                     {project.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-pretty text-(--cm-paper-muted) sm:text-base">
+                  <p className="mt-3 text-sm leading-relaxed text-pretty text-muted-foreground sm:text-base">
                     {project.outcome.problem}
                   </p>
                 </div>
 
-                <div className="flex w-fit max-w-xl items-stretch bg-white shadow-[0_10px_30px_-12px_var(--cm-paper-shadow)]">
-                  <span className="flex items-center border-r border-(--cm-paper-ink)/10 px-4 text-xs text-(--cm-paper-muted)">
+                <div className="flex w-fit max-w-xl items-stretch bg-background shadow-[0_10px_30px_-12px_var(--home-raise-shadow)]">
+                  <span className="flex items-center border-r border-foreground/10 px-4 text-xs text-muted-foreground">
                     Result
                   </span>
                   <p className="px-4 py-3 text-base leading-snug font-medium text-pretty">
@@ -190,10 +190,10 @@ export function WorkSection() {
                       {i > 0 && (
                         <ArrowRight
                           aria-hidden="true"
-                          className="size-3.5 text-(--cm-paper-muted)"
+                          className="size-3.5 text-muted-foreground"
                         />
                       )}
-                      <span className="border border-(--cm-paper-ink)/15 bg-white/60 px-2 py-1">
+                      <span className="border border-foreground/15 bg-background/60 px-2 py-1">
                         {step}
                       </span>
                     </li>
@@ -201,21 +201,14 @@ export function WorkSection() {
                 </ol>
 
                 <div className="flex flex-wrap gap-2 pt-1">
-                  <CmButton
-                    asChild
-                    className="bg-gradient-to-r from-(--cm-indigo-deep) to-(--cm-indigo)"
-                  >
+                  <HomeButton asChild>
                     <Link to={`/projects/${project.slug}`}>
                       Read the case study
                       <ArrowRight />
                     </Link>
-                  </CmButton>
+                  </HomeButton>
                   {project.liveUrl && (
-                    <CmButton
-                      asChild
-                      variant="outline"
-                      className="border-(--cm-paper-ink)/40 text-(--cm-paper-ink) hover:bg-(--cm-paper-ink)/5"
-                    >
+                    <HomeButton asChild variant="outline">
                       <a
                         href={project.liveUrl}
                         target="_blank"
@@ -224,7 +217,7 @@ export function WorkSection() {
                         Live site
                         <ExternalLink />
                       </a>
-                    </CmButton>
+                    </HomeButton>
                   )}
                 </div>
               </motion.div>

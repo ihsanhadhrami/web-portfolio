@@ -11,7 +11,7 @@ import { services } from '@/data/services';
 import type { Service } from '@/types';
 import { Container } from '@/components/ui/container';
 import { ScrollFade } from '@/components/animations/scroll-fade';
-import { CmButton } from './cm-button';
+import { HomeButton } from './home-button';
 
 /**
  * The services on a full-bleed gradient. The columns arrive one after
@@ -28,9 +28,9 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="dark relative isolate overflow-hidden py-24 text-white sm:py-32"
+      className="relative isolate overflow-hidden py-24 text-foreground sm:py-32"
     >
-      <div aria-hidden="true" className="cm-wave -z-10" />
+      <div aria-hidden="true" className="home-wave -z-10" />
 
       <Container>
         <div className="grid items-start gap-10 lg:grid-cols-[1.3fr_1fr]">
@@ -38,7 +38,7 @@ export function ServicesSection() {
             <h2 className="font-display text-4xl font-normal tracking-[-0.02em] text-balance sm:text-5xl lg:text-6xl">
               An automation for every repeated task
             </h2>
-            <p className="max-w-xl text-sm leading-relaxed text-pretty text-white/85 sm:text-base">
+            <p className="max-w-xl text-sm leading-relaxed text-pretty text-foreground/85 sm:text-base">
               From payments and bookings to AI that reads Arabic as people write
               it: each service is backed by a system already running on the
               projects page.
@@ -47,7 +47,7 @@ export function ServicesSection() {
           <ScrollFade className="hidden justify-self-end lg:block" from={0}>
             <p
               aria-hidden="true"
-              className="font-display text-7xl font-medium tracking-[-0.04em] text-white/90"
+              className="font-display text-7xl font-medium tracking-[-0.04em] text-foreground/90"
             >
               IH
             </p>
@@ -70,9 +70,9 @@ export function ServicesSection() {
         </div>
 
         <ScrollFade className="mt-14">
-          <CmButton asChild variant="outline">
+          <HomeButton asChild variant="outline">
             <Link to="/services">How I work with clients</Link>
-          </CmButton>
+          </HomeButton>
         </ScrollFade>
       </Container>
     </section>
@@ -110,13 +110,13 @@ function ServiceColumn({
       className="flex flex-col gap-4"
     >
       <div className="flex items-center gap-3">
-        <span className="rounded-full border border-white/80 px-3 py-0.5 text-xs">
+        <span className="rounded-full border border-foreground/80 px-3 py-0.5 text-xs">
           {service.tag}
         </span>
         {!last && (
           <motion.span
             aria-hidden="true"
-            className="hidden h-px flex-1 origin-left bg-white/70 lg:block"
+            className="hidden h-px flex-1 origin-left bg-foreground/70 lg:block"
             style={reduce ? undefined : { scaleX: line }}
           />
         )}
@@ -124,7 +124,7 @@ function ServiceColumn({
       <h3 className="font-display text-2xl leading-tight font-normal tracking-tight">
         {service.title}
       </h3>
-      <p className="text-sm leading-relaxed text-pretty text-white/85">
+      <p className="text-sm leading-relaxed text-pretty text-foreground/85">
         {service.description}
       </p>
     </motion.article>
