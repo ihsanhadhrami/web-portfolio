@@ -93,7 +93,7 @@ function CertCard({ cert, index, count, progress }: CertCardProps) {
   return (
     <motion.article
       style={reduce ? undefined : { x, rotate }}
-      className="home-card flex border border-border aspect-[3/4] w-52 shrink-0 flex-col justify-between rounded-xl p-4 text-foreground shadow-[0_18px_40px_-18px_var(--home-card-shadow)] sm:w-56"
+      className="home-card flex border border-border aspect-[3/4] w-52 shrink-0 flex-col rounded-xl p-4 text-foreground shadow-[0_18px_40px_-18px_var(--home-card-shadow)] sm:w-56"
     >
       <div className="flex items-center justify-between text-xs">
         <span>{cert.date.slice(0, 4)}</span>
@@ -101,7 +101,18 @@ function CertCard({ cert, index, count, progress }: CertCardProps) {
           Certified
         </span>
       </div>
-      <div>
+      {cert.image && (
+        <div className="mt-4 mb-3 overflow-hidden rounded-lg border border-border bg-background shadow-sm">
+          <img
+            src={cert.image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="aspect-[7/5] w-full object-contain p-1.5"
+          />
+        </div>
+      )}
+      <div className="mt-auto">
         <p className="font-display text-sm text-foreground/85">{cert.issuer}</p>
         <h3 className="mt-1 font-display text-xl leading-snug font-normal tracking-tight">
           {cert.title}
