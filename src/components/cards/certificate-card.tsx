@@ -1,13 +1,10 @@
 import { useRef } from 'react';
-import { ExternalLink, Maximize2, X } from 'lucide-react';
+import { ExternalLink, Maximize2 } from 'lucide-react';
 import type { Certificate } from '@/types';
 import { formatMonth } from '@/data/background';
+import { CertificateDialog } from './certificate-dialog';
 
-/**
- * A certificate thumbnail that opens full size in a native <dialog>.
- * showModal() gives focus trapping, Escape to close, and an inert page
- * behind it without any library; a click on the backdrop also closes.
- */
+/** A certificate thumbnail that opens full size in a dialog. */
 export function CertificateCard({ certificate }: { certificate: Certificate }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const { title, issuer, date, detail, image, credentialId, verifyUrl } =
@@ -70,32 +67,12 @@ export function CertificateCard({ certificate }: { certificate: Certificate }) {
       </div>
 
       {image && (
-        <dialog
+        <CertificateDialog
           ref={dialogRef}
-          aria-label={title}
-          onClick={(event) => {
-            if (event.target === event.currentTarget)
-              event.currentTarget.close();
-          }}
-          className="m-auto max-h-[92svh] w-[min(64rem,94vw)] overflow-visible bg-transparent p-0 backdrop:bg-black/75 backdrop:backdrop-blur-sm"
-        >
-          <div className="relative">
-            <img
-              src={image}
-              alt={`${title} certificate, issued by ${issuer}`}
-              className="max-h-[88svh] w-full rounded-xl object-contain shadow-2xl"
-            />
-            <form method="dialog">
-              <button
-                type="submit"
-                aria-label="Close"
-                className="absolute -top-3 -right-3 grid size-9 place-items-center rounded-full border border-border bg-background text-foreground shadow-lg transition-colors hover:bg-secondary"
-              >
-                <X className="size-4" />
-              </button>
-            </form>
-          </div>
-        </dialog>
+          image={image}
+          title={title}
+          issuer={issuer}
+        />
       )}
     </article>
   );

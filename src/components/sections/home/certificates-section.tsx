@@ -7,7 +7,8 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Maximize2 } from 'lucide-react';
+import { CertificateDialog } from '@/components/cards/certificate-dialog';
 import { certificates } from '@/data/background';
 import type { Certificate } from '@/types';
 import { Container } from '@/components/ui/container';
@@ -90,34 +91,73 @@ function CertCard({ cert, index, count, progress }: CertCardProps) {
   const x = useTransform(progress, [start, start + 0.45], ['70vw', '0vw']);
   const rotate = useTransform(progress, [start, start + 0.45], [8, 0]);
 
-  return (
-    <motion.article
-      style={reduce ? undefined : { x, rotate }}
-      className="home-card flex border border-border aspect-[3/4] w-52 shrink-0 flex-col rounded-xl p-4 text-foreground shadow-[0_18px_40px_-18px_var(--home-card-shadow)] sm:w-56"
-    >
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const { image, title, issuer } = cert;
+
+  const body = (
+    <>
       <div className="flex items-center justify-between text-xs">
         <span>{cert.date.slice(0, 4)}</span>
         <span className="rounded-full border border-foreground/80 px-2 py-0.5">
           Certified
         </span>
       </div>
-      {cert.image && (
-        <div className="mt-4 mb-3 overflow-hidden rounded-lg border border-border bg-background shadow-sm">
+      {image && (
+        // Fills the space between the header and the title; object-contain
+        // keeps the whole certificate visible whatever its proportions.
+        <div className="relative my-3 min-h-0 flex-1">
           <img
-            src={cert.image}
+            src={image}
             alt=""
             loading="lazy"
             decoding="async"
-            className="aspect-[7/5] w-full object-contain p-1.5"
+            className="absolute inset-0 size-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04]"
           />
+          <span
+            aria-hidden="true"
+            className="absolute right-1 bottom-1 grid size-7 place-items-center rounded-full bg-background/85 text-foreground opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+          >
+            <Maximize2 className="size-3.5" />
+          </span>
         </div>
       )}
       <div className="mt-auto">
-        <p className="font-display text-sm text-foreground/85">{cert.issuer}</p>
+        <p className="font-display text-sm text-foreground/85">{issuer}</p>
         <h3 className="mt-1 font-display text-xl leading-snug font-normal tracking-tight">
-          {cert.title}
+          {title}
         </h3>
       </div>
+    </>
+  );
+
+  const cardClass =
+    'home-card flex border border-border aspect-[3/4] w-52 shrink-0 flex-col rounded-xl p-4 text-left text-foreground shadow-[0_18px_40px_-18px_var(--home-card-shadow)] sm:w-56';
+
+  return (
+    <motion.article
+      style={reduce ? undefined : { x, rotate }}
+      className="shrink-0"
+    >
+      {image ? (
+        <>
+          <button
+            type="button"
+            onClick={() => dialogRef.current?.showModal()}
+            aria-label={`View certificate: ${title}`}
+            className={`${cardClass} group cursor-zoom-in transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary`}
+          >
+            {body}
+          </button>
+          <CertificateDialog
+            ref={dialogRef}
+            image={image}
+            title={title}
+            issuer={issuer}
+          />
+        </>
+      ) : (
+        <div className={cardClass}>{body}</div>
+      )}
     </motion.article>
   );
 }
