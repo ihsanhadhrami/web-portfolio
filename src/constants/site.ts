@@ -15,7 +15,7 @@ export const SITE = {
     'AI automation engineer. I build and ship working business automations, plus an Arabic–English RAG benchmark and an LLM translation tool.',
   /** Hero sub-line. What the work is, then what backs it. */
   focus:
-    'I build and ship working business automations: payments, delivery, invoicing, and bookings. Behind them: an Arabic–English RAG benchmark, an LLM translation tool, and 2+ years of bilingual Arabic–English technical support for MENA and EMEA.',
+    'I build and ship working business automations: payments, delivery, invoicing, and bookings. Behind them: an Arabic–English RAG benchmark, an LLM translation tool, and 2+ years of bilingual Arabic–English customer support for MENA and EMEA.',
   url: import.meta.env.VITE_SITE_URL ?? 'https://ihsanhadhrami.com',
   location: 'Remote · Available worldwide',
   email: 'ihadhrami20@gmail.com',
