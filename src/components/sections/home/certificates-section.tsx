@@ -103,9 +103,9 @@ function CertCard({ cert, index, count, progress }: CertCardProps) {
         </span>
       </div>
       {image && (
-        // Fills the space between the header and the title; object-contain
-        // keeps the whole certificate visible whatever its proportions.
-        <div className="relative my-3 min-h-0 flex-1">
+        // A fixed shape, so every image is the same size however many lines
+        // the title wraps to; object-contain keeps the whole certificate in.
+        <div className="relative my-3 aspect-[7/5] shrink-0">
           <img
             src={image}
             alt=""
@@ -136,7 +136,9 @@ function CertCard({ cert, index, count, progress }: CertCardProps) {
   return (
     <motion.article
       style={reduce ? undefined : { x, rotate }}
-      className="shrink-0"
+      // A flex box, so the card inside stretches to the row: a long title
+      // grows its card and every card in the row matches it.
+      className="flex shrink-0"
     >
       {image ? (
         <>
