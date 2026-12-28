@@ -81,6 +81,7 @@ export const projects: readonly Project[] = [
         'Overbookings and duplicate submissions are blocked before any sheet changes, and a 9 AM reminder lists open follow-ups.',
       flow: ['Booking form', 'Check seats', 'Record sale', 'Telegram alert'],
     },
+    demoVideo: '/travel-booking-automation-demo.mp4',
     accent: 'cyan',
   },
   {
