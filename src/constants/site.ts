@@ -10,9 +10,9 @@ export const SITE = {
    * RAG benchmark, the translation tool, the support background) are carried
    * by `shortBio` in the meta description and by `focus` in the hero.
    */
-  role: 'AI Automation Engineer',
+  role: 'AI Automation Specialist',
   shortBio:
-    'AI automation engineer. I build and ship working business automations, plus an Arabic–English RAG benchmark and an LLM translation tool.',
+    'AI automation specialist. I build and ship working business automations, plus an Arabic–English RAG benchmark and an LLM translation tool.',
   /** Hero sub-line. What the work is, then what backs it. */
   focus:
     'I build and ship working business automations: payments, delivery, invoicing, and bookings. Behind them: an Arabic–English RAG benchmark, an LLM translation tool, and 2+ years of bilingual Arabic–English customer support for MENA and EMEA.',
