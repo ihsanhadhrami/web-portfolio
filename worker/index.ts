@@ -8,9 +8,9 @@
  * contract is unchanged, so the client in
  * src/components/sections/contact-form.tsx needed no edits.
  *
- * Routing: wrangler.jsonc sets `run_worker_first: ["/api/*"]`, so only
- * /api/* reaches this code. Every other path is served from static
- * assets, falling back to index.html for client-side routes.
+ * Routing: wrangler.jsonc sets `run_worker_first` for /api/* and
+ * /assets/*, so only those reach this code. Every other path is served
+ * from static assets, falling back to index.html for client-side routes.
  *
  * Contract: POST JSON { name, email, message, company? } and receive
  * JSON { ok: true } on success, or { ok: false, error } with a non-2xx
@@ -20,6 +20,8 @@
  */
 
 interface Env {
+  /** Static assets, including the single-page-application fallback. */
+  ASSETS: Fetcher;
   /** Resend API key. Set with `wrangler secret put`; never commit it. */
   RESEND_API_KEY?: string;
   /** Inbox that receives enquiries. */
@@ -53,7 +55,10 @@ const json = (body: unknown, status: number): Response =>
 /** Keep header-injection and oversized payloads out of the email body. */
 function sanitize(value: unknown): string {
   return typeof value === 'string'
-    ? value.replace(/[\r\n]+/g, ' ').trim().slice(0, MAX_FIELD)
+    ? value
+        .replace(/[\r\n]+/g, ' ')
+        .trim()
+        .slice(0, MAX_FIELD)
     : '';
 }
 
@@ -145,12 +150,36 @@ async function handleContact(request: Request, env: Env): Promise<Response> {
       body: await response.text(),
     });
     return json(
-      { ok: false, error: 'Could not send the message. Please email directly.' },
+      {
+        ok: false,
+        error: 'Could not send the message. Please email directly.',
+      },
       502,
     );
   }
 
   return json({ ok: true }, 200);
+}
+
+/**
+ * Serves hashed build output, turning the SPA fallback into a real 404.
+ * Otherwise a chunk missing around a deploy is answered with index.html
+ * and the immutable /assets/* cache header, and that browser keeps the
+ * HTML under the chunk's URL for a year, through reloads.
+ */
+async function handleAsset(request: Request, env: Env): Promise<Response> {
+  const response = await env.ASSETS.fetch(request);
+  if (!response.headers.get('Content-Type')?.includes('text/html')) {
+    return response;
+  }
+  return new Response('Not found.', {
+    status: 404,
+    headers: {
+      'Content-Type': 'text/plain; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
 }
 
 export default {
@@ -165,7 +194,9 @@ export default {
         : json({ ok: false, error: 'Method not allowed.' }, 405);
     }
 
-    // Only /api/* is routed here, so this is an unknown API path — not a
+    if (url.pathname.startsWith('/assets/')) return handleAsset(request, env);
+
+    // Only /api/* is left, so this is an unknown API path — not a
     // page. Returning JSON keeps the contract consistent for callers.
     return json({ ok: false, error: 'Not found.' }, 404);
   },

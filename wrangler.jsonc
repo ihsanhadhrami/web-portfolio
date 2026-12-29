@@ -15,8 +15,11 @@
     "not_found_handling": "single-page-application",
 
     // Without this, /api/contact would match the SPA fallback above and
-    // return the app shell instead of reaching the Worker.
-    "run_worker_first": ["/api/*"]
+    // return the app shell instead of reaching the Worker. /assets/* goes
+    // through it too, so a missing chunk is an uncached 404 rather than the
+    // app shell cached for a year under a .js name (see worker/index.ts).
+    "run_worker_first": ["/api/*", "/assets/*"],
+    "binding": "ASSETS"
   },
 
   // Every accepted /api/contact request sends a paid Resend email, so it

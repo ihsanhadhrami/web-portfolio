@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import { RootLayout } from '@/components/layout/root-layout';
+import { RouteError } from '@/components/layout/route-error';
 
 /**
  * Route configuration. Pages are code-split with `lazy` so each route ships
@@ -24,6 +25,9 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <RootLayout />,
+    // Catches route errors, including a page chunk that fails to load after
+    // a deploy, in place of React Router's developer error screen.
+    errorElement: <RouteError />,
     children: [
       { index: true, element: <HomePage /> },
       { path: 'projects', element: <ProjectsPage /> },
