@@ -76,6 +76,6 @@ export const ABOUT_STATS: readonly HomeStat[] = [
     value: '2+ yrs',
     label: 'Bilingual customer support',
     title: 'Arabic and English, every day.',
-    body: 'Before automation, I spent 2+ years in bilingual Arabic–English customer support across MENA and EMEA.',
+    body: 'Alongside automation, I work in bilingual Arabic–English customer support across MENA and EMEA, with 2+ years in the role.',
   },
 ];

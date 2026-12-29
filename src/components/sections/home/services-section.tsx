@@ -40,7 +40,7 @@ export function ServicesSection() {
             </h2>
             <p className="max-w-xl text-sm leading-relaxed text-pretty text-foreground/85 sm:text-base">
               From payments and bookings to AI that reads Arabic as people write
-              it: each service is backed by a system already running on the
+              it: each service is backed by a project you can inspect on the
               projects page.
             </p>
           </ScrollFade>
