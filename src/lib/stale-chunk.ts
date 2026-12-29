@@ -7,13 +7,14 @@
  * an edge server has not picked up yet). The SPA fallback answers with
  * index.html, the browser rejects it as a script, and the route fails.
  *
- * The fix is a single full reload, which fetches the current index.html and
- * its matching chunks. A short time guard in sessionStorage makes sure a
+ * The fix is to replace any HTML the browser cached under a chunk's URL,
+ * then do a single full reload to fetch the current index.html and chunks. A short time guard in sessionStorage makes sure a
  * chunk that is genuinely missing shows the error page instead of looping.
  */
 
 const RELOAD_KEY = 'portfolio-stale-chunk-reload-at';
 const RELOAD_GUARD_MS = 10_000;
+const REPAIR_TIMEOUT_MS = 4_000;
 
 let preloadFailed = false;
 
@@ -46,12 +47,42 @@ export function canReloadNow(): boolean {
   }
 }
 
-/** Records the reload for the loop guard, then reloads the page. */
-export function reloadForStaleChunk(): void {
+/** Script URLs that may have failed: those requested so far, plus any the
+ * browser names in the error message. */
+function candidateChunks(error: unknown): string[] {
+  const requested = performance
+    .getEntriesByType('resource')
+    .map((entry) => entry.name);
+  const named =
+    error instanceof Error
+      ? (error.message.match(/https?:\/\/[^\s'"]+\.js/g) ?? [])
+      : [];
+  const prefix = `${window.location.origin}/assets/`;
+  return [...new Set([...requested, ...named])].filter(
+    (url) => url.startsWith(prefix) && url.endsWith('.js'),
+  );
+}
+
+/**
+ * Replaces a cached HTML response stored under a chunk's URL. Such a
+ * response can carry the immutable header, so a plain reload reuses it.
+ */
+async function repairCachedChunk(url: string): Promise<void> {
+  const signal = AbortSignal.timeout(REPAIR_TIMEOUT_MS);
+  const cached = await fetch(url, { cache: 'force-cache', signal });
+  if (cached.headers.get('Content-Type')?.includes('text/html')) {
+    await fetch(url, { cache: 'reload', signal });
+  }
+}
+
+/** Records the reload for the loop guard, repairs the cache, then reloads. */
+export async function reloadForStaleChunk(error: unknown): Promise<void> {
   try {
     sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
   } catch {
     return;
   }
+  // Best effort: reload even if a repair request fails.
+  await Promise.allSettled(candidateChunks(error).map(repairCachedChunk));
   window.location.reload();
 }

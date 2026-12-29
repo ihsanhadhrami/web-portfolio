@@ -27,7 +27,7 @@ export function RouteError() {
   );
 
   useEffect(() => {
-    if (reloading) reloadForStaleChunk();
+    if (reloading) void reloadForStaleChunk(error);
     else console.error('Route error:', error);
   }, [error, reloading]);
 
